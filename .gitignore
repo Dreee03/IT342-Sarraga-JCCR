@@ -31,3 +31,10 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Local database ###
+data/
+
+### Frontend dependencies and build output ###
+frontend/web/node_modules/
+frontend/web/build/
