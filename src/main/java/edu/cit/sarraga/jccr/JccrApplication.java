@@ -9,5 +9,4 @@ public class JccrApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(JccrApplication.class, args);
 	}
-
 }
