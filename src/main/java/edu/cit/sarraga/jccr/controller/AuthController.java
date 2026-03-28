@@ -17,6 +17,7 @@ import jakarta.validation.Valid;
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
+
     private final AuthService authService;
 
     public AuthController(AuthService authService) {
@@ -25,13 +26,30 @@ public class AuthController {
 
     @GetMapping
     public ResponseEntity<AuthResponse> authInfo() {
-        return ResponseEntity.ok(new AuthResponse(true, "Auth API is running. Use POST /api/auth/register and POST /api/auth/login."));
+        return ResponseEntity.ok(
+                new AuthResponse(true, "Auth API is running. Use POST /api/auth/register or POST /api/auth/login.")
+        );
+    }
+
+    @GetMapping("/register")
+    public ResponseEntity<AuthResponse> registerInfo() {
+        return ResponseEntity.ok(
+                new AuthResponse(false, "Use POST /api/auth/register with name, email, and password in the request body.")
+        );
+    }
+
+    @GetMapping("/login")
+    public ResponseEntity<AuthResponse> loginInfo() {
+        return ResponseEntity.ok(
+                new AuthResponse(false, "Use POST /api/auth/login with email and password in the request body.")
+        );
     }
 
     @PostMapping("/register")
     public ResponseEntity<AuthResponse> register(@Valid @RequestBody RegisterRequest request) {
         String message = authService.register(request);
-        return ResponseEntity.status(HttpStatus.CREATED).body(new AuthResponse(true, message));
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(new AuthResponse(true, message));
     }
 
     @PostMapping("/login")

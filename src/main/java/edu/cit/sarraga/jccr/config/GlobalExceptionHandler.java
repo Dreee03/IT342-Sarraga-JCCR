@@ -7,7 +7,6 @@ import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
-import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import edu.cit.sarraga.jccr.dto.AuthResponse;
 
@@ -16,7 +15,8 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(RuntimeException.class)
     public ResponseEntity<AuthResponse> handleRuntimeException(RuntimeException ex) {
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+        return ResponseEntity
+                .status(HttpStatus.BAD_REQUEST)
                 .body(new AuthResponse(false, ex.getMessage()));
     }
 
@@ -27,7 +27,8 @@ public class GlobalExceptionHandler {
                 ? fieldError.getDefaultMessage()
                 : "Validation failed";
 
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+        return ResponseEntity
+                .status(HttpStatus.BAD_REQUEST)
                 .body(new AuthResponse(false, message));
     }
 
@@ -38,13 +39,8 @@ public class GlobalExceptionHandler {
                 ? String.join(", ", supportedMethods)
                 : "none";
 
-        return ResponseEntity.status(HttpStatus.METHOD_NOT_ALLOWED)
+        return ResponseEntity
+                .status(HttpStatus.METHOD_NOT_ALLOWED)
                 .body(new AuthResponse(false, "Method not allowed. Supported methods: " + supportedMethodsMessage));
     }
-
-        @ExceptionHandler(NoResourceFoundException.class)
-        public ResponseEntity<AuthResponse> handleNoResourceFound(NoResourceFoundException ex) {
-                return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                                .body(new AuthResponse(false, "Endpoint not found. Try /api/auth for backend status."));
-        }
 }
