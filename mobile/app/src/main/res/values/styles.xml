@@ -1,0 +1,59 @@
+<resources>
+    <style name="JccrScreenContainer">
+        <item name="android:orientation">vertical</item>
+        <item name="android:padding">@dimen/jccr_space_screen</item>
+    </style>
+
+    <style name="JccrAuthCardContainer">
+        <item name="android:orientation">vertical</item>
+        <item name="android:background">@drawable/bg_premium_card</item>
+        <item name="android:padding">20dp</item>
+        <item name="android:elevation">6dp</item>
+    </style>
+
+    <style name="JccrTitle" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="android:textColor">@color/jccr_text_primary</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:letterSpacing">0.01</item>
+    </style>
+
+    <style name="JccrSubtitle" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:textColor">@color/jccr_text_secondary</item>
+        <item name="android:lineSpacingExtra">2dp</item>
+    </style>
+
+    <style name="JccrEyebrow" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:textColor">@color/jccr_gold_300</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.08</item>
+    </style>
+
+    <style name="JccrPrimaryButton" parent="Widget.Material3.Button">
+        <item name="android:textColor">@color/jccr_text_primary</item>
+        <item name="cornerRadius">@dimen/jccr_button_radius</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <style name="JccrLinkAction" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textColor">@color/jccr_gold_400</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="JccrTextInputEditText">
+        <item name="android:textColor">@color/jccr_text_on_light</item>
+        <item name="android:textColorHint">@color/jccr_black_700</item>
+    </style>
+
+    <style name="JccrTextField" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxStrokeColor">@color/jccr_surface_stroke</item>
+        <item name="boxStrokeErrorColor">@color/jccr_error</item>
+        <item name="hintTextColor">@color/jccr_black_700</item>
+        <item name="android:textColorHint">@color/jccr_black_700</item>
+        <item name="boxBackgroundColor">@color/jccr_surface</item>
+        <item name="android:textColor">@color/jccr_text_on_light</item>
+        <item name="boxCornerRadiusTopStart">@dimen/jccr_input_radius</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/jccr_input_radius</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/jccr_input_radius</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/jccr_input_radius</item>
+    </style>
+</resources>

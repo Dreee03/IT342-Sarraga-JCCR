@@ -1,0 +1,14 @@
+<resources>
+    <color name="jccr_black_900">#0B0B0B</color>
+    <color name="jccr_black_800">#151515</color>
+    <color name="jccr_black_700">#232323</color>
+    <color name="jccr_gold_500">#D4AF37</color>
+    <color name="jccr_gold_400">#E8C96A</color>
+    <color name="jccr_gold_300">#F3DFA3</color>
+    <color name="jccr_text_primary">#FFFFFF</color>
+    <color name="jccr_text_secondary">#D7C08A</color>
+    <color name="jccr_surface">#151515</color>
+    <color name="jccr_surface_stroke">#6A5421</color>
+    <color name="jccr_error">#B91C1C</color>
+    <color name="jccr_text_on_light">#F8EBC8</color>
+</resources>

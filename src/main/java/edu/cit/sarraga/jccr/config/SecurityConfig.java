@@ -11,11 +11,14 @@ public class SecurityConfig {
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
 
         http
+        .cors(cors -> {})
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/auth/**").permitAll()
-                        .anyRequest().authenticated()
+            .requestMatchers("/h2-console/**").permitAll()
+            .anyRequest().permitAll()
                 )
+        .headers(headers -> headers.frameOptions(frameOptions -> frameOptions.disable()))
                 .httpBasic(basic -> basic.disable())
                 .formLogin(form -> form.disable());
 

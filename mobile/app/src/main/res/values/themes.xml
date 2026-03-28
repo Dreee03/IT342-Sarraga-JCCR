@@ -1,0 +1,11 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Theme.JccrMobile" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/jccr_gold_500</item>
+        <item name="colorOnPrimary">@color/jccr_text_primary</item>
+        <item name="colorSurface">@color/jccr_surface</item>
+        <item name="colorOnSurface">@color/jccr_text_on_light</item>
+        <item name="android:windowBackground">@drawable/bg_luxury_gradient</item>
+        <item name="android:statusBarColor" tools:targetApi="l">@color/jccr_black_900</item>
+        <item name="android:navigationBarColor">@color/jccr_black_900</item>
+    </style>
+</resources>
