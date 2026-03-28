@@ -1,0 +1,12 @@
+<resources>
+    <dimen name="jccr_space_screen">24dp</dimen>
+    <dimen name="jccr_space_xs">6dp</dimen>
+    <dimen name="jccr_space_sm">8dp</dimen>
+    <dimen name="jccr_space_md">12dp</dimen>
+    <dimen name="jccr_space_lg">16dp</dimen>
+    <dimen name="jccr_space_xl">20dp</dimen>
+    <dimen name="jccr_space_2xl">24dp</dimen>
+    <dimen name="jccr_input_radius">14dp</dimen>
+    <dimen name="jccr_button_radius">16dp</dimen>
+    <dimen name="jccr_button_height">52dp</dimen>
+</resources>

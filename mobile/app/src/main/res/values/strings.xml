@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">JCCR Mobile</string>
+    <string name="brand_name">JCCR Car Rental</string>
+    <string name="brand_short">JCCR</string>
+    <string name="login_title">Login to your account</string>
+    <string name="login_subtitle">Use your email and password to continue.</string>
+    <string name="register_title">Create your account</string>
+    <string name="register_subtitle">Register now and connect to the backend authentication service.</string>
+    <string name="home_title">Welcome to JCCR Car Rental</string>
+    <string name="home_subtitle">You have successfully entered the system. Phase 1 authentication is active and connected to the database.</string>
+    <string name="cta_login">Login</string>
+    <string name="cta_register">Register</string>
+    <string name="cta_switch_register">No account yet? Register</string>
+    <string name="cta_switch_login">Already have an account? Login</string>
+    <string name="logout">Logout</string>
+    <string name="field_email">Email</string>
+    <string name="field_password">Password</string>
+    <string name="field_name">Full Name</string>
+    <string name="trust_line">Phase 1 authentication connected to backend API</string>
+</resources>
