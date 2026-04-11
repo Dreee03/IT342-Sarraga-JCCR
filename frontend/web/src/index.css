@@ -1,13 +1,864 @@
-body {
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap");
+
+:root {
+  --obsidian: #070707;
+  --obsidian-soft: #111111;
+  --gold: #d4af37;
+  --gold-soft: #f0dc96;
+  --text-main: #f4efe0;
+  --text-muted: #cabf98;
+  --danger: #ef4444;
+  --success: #22c55e;
+  --stroke: rgba(212, 175, 55, 0.32);
+  --panel: rgba(13, 13, 13, 0.84);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  min-height: 100%;
+}
+
+body {
+  font-family: "Manrope", "Segoe UI", sans-serif;
+  color: var(--text-main);
+  background: var(--obsidian);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+.lux-shell {
+  position: relative;
+  min-height: 100vh;
+  padding: 28px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 10% 18%, rgba(212, 175, 55, 0.2), transparent 42%),
+    radial-gradient(circle at 90% 12%, rgba(212, 175, 55, 0.15), transparent 35%),
+    linear-gradient(135deg, #050505 0%, #0d0d0d 45%, #121212 100%);
+}
+
+.lux-shell.market-live {
+  padding: 14px;
+}
+
+.lux-halo {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 999px;
+  right: -180px;
+  bottom: -200px;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.32) 0%, rgba(212, 175, 55, 0) 68%);
+  filter: blur(12px);
+  pointer-events: none;
+}
+
+.lux-stage {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 0.95fr 1.2fr;
+  gap: 24px;
+  align-items: center;
+  animation: rise-in 0.7s ease-out;
+}
+
+.lux-stage.market-live {
+  max-width: 1480px;
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+
+.lux-brand-block {
+  padding: 26px;
+}
+
+.lux-kicker {
+  margin: 0 0 8px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 11px;
+  color: var(--gold-soft);
+}
+
+.lux-brand-block h1 {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(34px, 5vw, 56px);
+  color: #fff8de;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.lux-subcopy {
+  margin-top: 14px;
+  max-width: 420px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.lux-panel {
+  position: relative;
+  overflow: hidden;
+  background: var(--panel);
+  border: 1px solid var(--stroke);
+  border-radius: 20px;
+  padding: 24px;
+  backdrop-filter: blur(10px);
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.lux-panel.market-live {
+  padding: 14px;
+  min-height: calc(100vh - 28px);
+}
+
+.lux-panel-ornament {
+  position: absolute;
+  top: -68px;
+  right: -68px;
+  width: 210px;
+  height: 210px;
+  opacity: 0.28;
+  stroke: rgba(242, 215, 121, 0.75);
+  fill: none;
+  stroke-width: 1.2;
+  pointer-events: none;
+}
+
+.lux-tabs {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.lux-tab-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(50% - 5px);
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #c69522, #f2d779);
+  box-shadow: 0 10px 20px rgba(212, 175, 55, 0.25);
+  z-index: 0;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lux-tab-indicator.register {
+  transform: translateX(calc(100% + 10px));
+}
+
+.lux-tab-indicator.login {
+  transform: translateX(0);
+}
+
+.lux-tab-btn {
+  position: relative;
+  z-index: 1;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  background: rgba(212, 175, 55, 0.08);
+  border-radius: 999px;
+  color: #f2e7c6;
+  padding: 11px 12px;
+  cursor: pointer;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  transition: all 0.25s ease;
+}
+
+.lux-tab-btn:hover {
+  background: rgba(212, 175, 55, 0.16);
+}
+
+.lux-tab-btn.active {
+  background: transparent;
+  color: #1b1407;
+  border-color: transparent;
+}
+
+.lux-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: rise-in 0.45s ease-out;
+}
+
+.lux-form-header h2 {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 28px;
+  color: #fff4cf;
+}
+
+.lux-form-header p {
+  margin: 7px 0 0;
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.lux-field-label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 13px;
+  color: #f5deb1;
+  letter-spacing: 0.03em;
+}
+
+.lux-input-shell {
+  position: relative;
+}
+
+.lux-input-icon {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  color: #dfc26e;
+  pointer-events: none;
+}
+
+.lux-input-icon svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+.lux-input {
+  width: 100%;
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  background: rgba(24, 24, 24, 0.78);
+  color: #fff8e1;
+  border-radius: 10px;
+  padding: 12px 13px 12px 36px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lux-input::placeholder {
+  color: #8f835d;
+}
+
+.lux-input:focus {
+  border-color: rgba(242, 215, 121, 0.8);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+}
+
+.lux-primary-btn,
+.lux-ghost-btn {
+  border-radius: 10px;
+  border: none;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lux-primary-btn {
+  margin-top: 6px;
+  padding: 13px 14px;
+  background: linear-gradient(95deg, #b8860b 0%, #f2d779 100%);
+  color: #231703;
+  box-shadow: 0 12px 24px rgba(183, 134, 11, 0.28);
+}
+
+.lux-primary-btn:hover:not(:disabled),
+.lux-ghost-btn:hover {
+  transform: translateY(-1px);
+}
+
+.lux-primary-btn:disabled {
+  opacity: 0.72;
+  cursor: not-allowed;
+}
+
+.lux-ghost-btn {
+  padding: 10px 14px;
+  background: transparent;
+  color: #f2d779;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+}
+
+.lux-note {
+  margin: -2px 0 0;
+  color: #97875f;
+  font-size: 12px;
+}
+
+.lux-feedback {
+  margin: 2px 0 0;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13px;
+  border: 1px solid;
+}
+
+.lux-feedback.success {
+  color: #b6f2b6;
+  border-color: rgba(34, 197, 94, 0.5);
+  background: rgba(22, 91, 42, 0.4);
+}
+
+.lux-feedback.error {
+  color: #ffd2c7;
+  border-color: rgba(239, 68, 68, 0.5);
+  background: rgba(127, 29, 29, 0.36);
+}
+
+.lux-dashboard {
+  display: grid;
+  gap: 14px;
+  animation: rise-in 0.55s ease-out;
+}
+
+.lux-dashboard-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.lux-dashboard-header h2 {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  color: #fff4cf;
+}
+
+.lux-dashboard-header p {
+  margin: 6px 0 0;
+  color: var(--text-muted);
+}
+
+.lux-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.lux-stat-card {
+  background: linear-gradient(165deg, rgba(30, 30, 30, 0.85), rgba(13, 13, 13, 0.9));
+  border: 1px solid rgba(212, 175, 55, 0.24);
+  border-radius: 14px;
+  padding: 12px;
+}
+
+.lux-stat-card p {
+  margin: 0;
+  color: #a99970;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.lux-stat-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 2px;
+  color: #ffefbd;
+  font-size: 22px;
+}
+
+.lux-stat-card h3 svg {
+  width: 18px;
+  height: 18px;
+  fill: #eac45e;
+  flex-shrink: 0;
+}
+
+.lux-stat-card span {
+  font-size: 12px;
+  color: #d4c49a;
+}
+
+.lux-highlight-card {
+  border-radius: 14px;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  background: linear-gradient(145deg, rgba(212, 175, 55, 0.14), rgba(212, 175, 55, 0.03));
+  padding: 16px;
+}
+
+.lux-highlight-card h3 {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  color: #ffe7a3;
+}
+
+.lux-highlight-card p {
+  margin: 9px 0 0;
+  color: #f6e8c0;
+  line-height: 1.55;
+}
+
+.market-wrap {
+  display: grid;
+  gap: 14px;
+}
+
+.market-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: 14px;
+  background: rgba(16, 16, 16, 0.74);
+}
+
+.market-branding h2 {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 34px;
+  color: #fff5d1;
+}
+
+.market-top-actions {
+  display: grid;
+  grid-template-columns: minmax(260px, 360px) 190px auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.market-search-top {
+  min-width: 220px;
+}
+
+.market-sort {
+  min-width: 170px;
+}
+
+.market-nav {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 0;
+}
+
+.market-nav button {
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  background: rgba(20, 20, 20, 0.8);
+  color: #dcc68b;
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.market-nav button.active {
+  background: linear-gradient(95deg, #b8860b 0%, #f2d779 100%);
+  color: #291b05;
+  border-color: transparent;
+  font-weight: 700;
+}
+
+.market-banner {
+  margin: 0;
+  border: 1px solid rgba(34, 197, 94, 0.45);
+  background: rgba(21, 128, 61, 0.25);
+  color: #c9f7d4;
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 12px;
+}
+
+.market-body {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  align-items: start;
+  gap: 14px;
+}
+
+.market-sidebar {
+  display: grid;
+  gap: 10px;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: 14px;
+  padding: 12px;
+  background: rgba(16, 16, 16, 0.75);
+}
+
+.market-sidebar-title {
+  margin: 0;
+  color: #f8e3a7;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.market-sidebar label {
+  display: grid;
+  gap: 7px;
+  font-size: 12px;
+  color: #ecd9a2;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.market-input {
+  width: 100%;
+  border: 1px solid rgba(212, 175, 55, 0.27);
+  border-radius: 10px;
+  background: rgba(22, 22, 22, 0.78);
+  color: #fff4cf;
+  padding: 11px 12px;
+  font-size: 14px;
+}
+
+.market-input:focus {
+  outline: none;
+  border-color: rgba(242, 215, 121, 0.8);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18);
+}
+
+.market-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #dac79c;
+  font-size: 13px;
+}
+
+.market-meta-sidebar {
+  margin-top: 2px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.market-meta p {
+  margin: 0;
+}
+
+.market-role-chip {
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-weight: 600;
+}
+
+.market-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.car-card {
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  background: linear-gradient(170deg, rgba(21, 21, 21, 0.96), rgba(12, 12, 12, 0.94));
+  display: flex;
+  flex-direction: column;
+}
+
+.car-media {
+  position: relative;
+}
+
+.car-media img {
+  width: 100%;
+  height: 118px;
+  object-fit: cover;
+}
+
+.car-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.car-tag.available {
+  background: rgba(34, 197, 94, 0.22);
+  color: #c0f4cf;
+  border: 1px solid rgba(34, 197, 94, 0.5);
+}
+
+.car-tag.booked {
+  background: rgba(239, 68, 68, 0.18);
+  color: #ffc7c1;
+  border: 1px solid rgba(239, 68, 68, 0.45);
+}
+
+.car-content {
+  padding: 8px;
+  display: grid;
+  gap: 3px;
+}
+
+.car-content h3 {
+  margin: 0;
+  color: #ffebaf;
+  font-size: 16px;
+  font-family: "Playfair Display", Georgia, serif;
+  line-height: 1.1;
+}
+
+.car-owner,
+.car-meta-top,
+.car-specs,
+.car-location {
+  margin: 0;
+  color: #cdbd93;
+  font-size: 10px;
+  line-height: 1.25;
+}
+
+.car-footer {
+  margin-top: 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.car-price {
+  margin: 0;
+  color: #f8da7f;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.car-price-unit {
+  color: #ae9c71;
+  font-size: 10px;
+}
+
+.car-rent-btn {
+  border: none;
+  border-radius: 8px;
+  padding: 7px 8px;
+  background: linear-gradient(95deg, #b8860b 0%, #f2d779 100%);
+  color: #2a1c05;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.car-rent-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.lux-auth-switch {
+  animation-duration: 0.32s;
+  animation-fill-mode: both;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lux-auth-switch.login {
+  animation-name: slide-from-left;
+}
+
+.lux-auth-switch.register {
+  animation-name: slide-from-right;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes slide-from-left {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-from-right {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 980px) {
+  .lux-stage {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .lux-brand-block {
+    padding: 6px 6px 14px;
+  }
+}
+
+@media (max-width: 700px) {
+  .lux-shell {
+    padding: 14px;
+  }
+
+  .lux-panel {
+    padding: 16px;
+  }
+
+  .lux-dashboard-header {
+    flex-direction: column;
+  }
+
+  .lux-stat-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .market-topbar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 10px;
+  }
+
+  .market-top-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .market-body {
+    grid-template-columns: 1fr;
+  }
+
+  .market-sidebar {
+    padding: 10px;
+  }
+
+  .market-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .market-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 1080px) {
+  .market-top-actions {
+    grid-template-columns: minmax(180px, 1fr) 180px auto;
+  }
+
+  .market-grid {
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  }
+}
+.market-admin-form {
+  display: grid;
+  gap: 8px;
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.market-admin-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.market-bookings {
+  margin-top: 8px;
+  display: grid;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.market-empty-note {
+  margin: 0;
+  font-size: 11px;
+  color: #b8a77b;
+}
+
+.booking-item {
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: 8px;
+  padding: 7px;
+  display: grid;
+  gap: 4px;
+}
+
+.booking-item p,
+.booking-item span {
+  margin: 0;
+  font-size: 11px;
+  color: #dfcfaa;
+}
+
+.booking-status {
+  font-weight: 700;
+  width: fit-content;
+  padding: 2px 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.booking-status.pending {
+  color: #fce08b;
+}
+
+.booking-status.approved {
+  color: #baf2bf;
+}
+
+.booking-status.disapproved {
+  color: #ffc8bf;
+}
+
+.booking-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.booking-actions button {
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  border-radius: 6px;
+  background: rgba(22, 22, 22, 0.9);
+  color: #ead59a;
+  font-size: 10px;
+  padding: 4px 7px;
+  cursor: pointer;
+}
+
+.car-admin-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
 }

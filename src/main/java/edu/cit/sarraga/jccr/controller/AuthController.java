@@ -34,27 +34,27 @@ public class AuthController {
     @GetMapping("/register")
     public ResponseEntity<AuthResponse> registerInfo() {
         return ResponseEntity.ok(
-                new AuthResponse(false, "Use POST /api/auth/register with name, email, and password in the request body.")
+                new AuthResponse(false, "Use POST /api/auth/register with name, email, password, and role (CUSTOMER, CAR_OWNER, ADMIN).")
         );
     }
 
     @GetMapping("/login")
     public ResponseEntity<AuthResponse> loginInfo() {
         return ResponseEntity.ok(
-                new AuthResponse(false, "Use POST /api/auth/login with email and password in the request body.")
+                new AuthResponse(false, "Use POST /api/auth/login with email, password, and role.")
         );
     }
 
     @PostMapping("/register")
     public ResponseEntity<AuthResponse> register(@Valid @RequestBody RegisterRequest request) {
-        String message = authService.register(request);
+        var user = authService.register(request);
         return ResponseEntity.status(HttpStatus.CREATED)
-                .body(new AuthResponse(true, message));
+                .body(new AuthResponse(true, "User registered successfully", user.getEmail(), user.getRole().name()));
     }
 
     @PostMapping("/login")
     public ResponseEntity<AuthResponse> login(@Valid @RequestBody LoginRequest request) {
-        String message = authService.login(request);
-        return ResponseEntity.ok(new AuthResponse(true, message));
+        var user = authService.login(request);
+        return ResponseEntity.ok(new AuthResponse(true, "Login successful", user.getEmail(), user.getRole().name()));
     }
 }

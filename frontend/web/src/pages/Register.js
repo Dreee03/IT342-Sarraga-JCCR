@@ -2,55 +2,12 @@ import { useState } from "react";
 
 const API_URL = "http://localhost:8080/api/auth/register";
 
-const styles = {
-	form: {
-		display: "flex",
-		flexDirection: "column",
-		gap: "12px"
-	},
-	label: {
-		display: "flex",
-		flexDirection: "column",
-		gap: "6px",
-		fontSize: "14px",
-		color: "#1f2937"
-	},
-	input: {
-		padding: "12px",
-		borderRadius: "8px",
-		border: "1px solid #cbd5e1",
-		fontSize: "14px",
-		outline: "none"
-	},
-	button: {
-		marginTop: "8px",
-		padding: "12px",
-		border: "none",
-		borderRadius: "8px",
-		background: "#2563eb",
-		color: "#ffffff",
-		fontSize: "15px",
-		fontWeight: 600,
-		cursor: "pointer"
-	},
-	message: {
-		margin: 0,
-		padding: "10px 12px",
-		borderRadius: "8px",
-		fontSize: "14px"
-	},
-	hint: {
-		margin: 0,
-		fontSize: "13px",
-		color: "#475569"
-	}
-};
-
 function Register({ onRegistered }) {
 	const [formData, setFormData] = useState({
 		name: "",
 		email: "",
-		password: ""
+		password: "",
+		role: "CUSTOMER"
 	});
 	const [isSubmitting, setIsSubmitting] = useState(false);
 	const [feedback, setFeedback] = useState({ type: "", message: "" });
@@ -73,7 +30,8 @@ function Register({ onRegistered }) {
 			const payload = {
 				name: formData.name.trim().replace(/\s+/g, " "),
 				email: formData.email.trim().toLowerCase(),
-				password: formData.password
+				password: formData.password,
+				role: formData.role
 			};
 
 			const response = await fetch(API_URL, {
@@ -94,7 +52,7 @@ function Register({ onRegistered }) {
 				type: "success",
 				message: `${data.message} You can now log in.`
 			});
-			setFormData({ name: "", email: "", password: "" });
+			setFormData({ name: "", email: "", password: "", role: "CUSTOMER" });
 
 			if (onRegistered) {
 				setTimeout(() => {
@@ -112,63 +70,105 @@ function Register({ onRegistered }) {
 	};
 
 	return (
-		<form onSubmit={handleSubmit} style={styles.form}>
-			<label style={styles.label}>
+		<form onSubmit={handleSubmit} className="lux-form">
+			<div className="lux-form-header">
+				<h2>Create Account</h2>
+				<p>Join the black card experience and unlock premium rental access.</p>
+			</div>
+
+			<label className="lux-field-label">
 				Full Name
-				<input
-					type="text"
-					name="name"
-					value={formData.name}
-					onChange={handleChange}
-					placeholder="Enter your full name"
-					style={styles.input}
-					required
-				/>
+				<div className="lux-input-shell">
+					<span className="lux-input-icon" aria-hidden="true">
+						<svg viewBox="0 0 24 24">
+							<path d="M12 12a4 4 0 100-8 4 4 0 000 8zm0 2c-4 0-7 2-7 4.5V20h14v-1.5C19 16 16 14 12 14z" />
+						</svg>
+					</span>
+					<input
+						type="text"
+						name="name"
+						value={formData.name}
+						onChange={handleChange}
+						placeholder="Juan Dela Cruz"
+						className="lux-input"
+						required
+					/>
+				</div>
 			</label>
 
-			<label style={styles.label}>
-				Email
-				<input
-					type="email"
-					name="email"
-					value={formData.email}
-					onChange={handleChange}
-					placeholder="Enter your email"
-					style={styles.input}
-					required
-				/>
+			<label className="lux-field-label">
+				Email Address
+				<div className="lux-input-shell">
+					<span className="lux-input-icon" aria-hidden="true">
+						<svg viewBox="0 0 24 24">
+							<path d="M3 6h18v12H3V6zm2 2v.5L12 13l7-4.5V8l-7 4.4L5 8z" />
+						</svg>
+					</span>
+					<input
+						type="email"
+						name="email"
+						value={formData.email}
+						onChange={handleChange}
+						placeholder="name@email.com"
+						className="lux-input"
+						required
+					/>
+				</div>
 			</label>
 
-			<label style={styles.label}>
+			<label className="lux-field-label">
 				Password
-				<input
-					type="password"
-					name="password"
-					value={formData.password}
-					onChange={handleChange}
-					placeholder="Create a password"
-					style={styles.input}
-					minLength={8}
-					required
-				/>
+				<div className="lux-input-shell">
+					<span className="lux-input-icon" aria-hidden="true">
+						<svg viewBox="0 0 24 24">
+							<path d="M17 9h-1V7a4 4 0 10-8 0v2H7a2 2 0 00-2 2v7h14v-7a2 2 0 00-2-2zm-7-2a2 2 0 114 0v2h-4V7z" />
+						</svg>
+					</span>
+					<input
+						type="password"
+						name="password"
+						value={formData.password}
+						onChange={handleChange}
+						placeholder="Minimum 8 characters"
+						className="lux-input"
+						minLength={8}
+						required
+					/>
+				</div>
 			</label>
 
-			<p style={styles.hint}>Password must be at least 8 characters.</p>
+			<label className="lux-field-label">
+				Account Type
+				<div className="lux-input-shell">
+					<span className="lux-input-icon" aria-hidden="true">
+						<svg viewBox="0 0 24 24">
+							<path d="M12 2l7 4v6c0 5-3.4 8.9-7 10-3.6-1.1-7-5-7-10V6l7-4zm0 3.2L8 7.4v4.6c0 3.5 2.1 6.2 4 7 1.9-.8 4-3.5 4-7V7.4l-4-2.2z" />
+						</svg>
+					</span>
+					<select
+						name="role"
+						value={formData.role}
+						onChange={handleChange}
+						className="lux-input"
+						required
+					>
+						<option value="CUSTOMER">Customer</option>
+						<option value="CAR_OWNER">Car Owner</option>
+						<option value="ADMIN">Admin</option>
+					</select>
+				</div>
+			</label>
+
+			<p className="lux-note">Passwords must be at least 8 characters long.</p>
 
 			{feedback.message ? (
-				<p
-					style={{
-						...styles.message,
-						background: feedback.type === "success" ? "#dcfce7" : "#fee2e2",
-						color: feedback.type === "success" ? "#166534" : "#b91c1c"
-					}}
-				>
+				<p className={`lux-feedback ${feedback.type === "success" ? "success" : "error"}`}>
 					{feedback.message}
 				</p>
 			) : null}
 
-			<button type="submit" style={styles.button} disabled={isSubmitting}>
-				{isSubmitting ? "Creating account..." : "Register"}
+			<button type="submit" className="lux-primary-btn" disabled={isSubmitting}>
+				{isSubmitting ? "Creating account..." : "Activate Membership"}
 			</button>
 		</form>
 	);
