@@ -16,6 +16,9 @@ public class RegisterRequest {
     @Size(min = 8)
     private String password;
 
+    @NotBlank
+    private String role;
+
     public RegisterRequest() {
     }
 
@@ -31,6 +34,10 @@ public class RegisterRequest {
         return password;
     }
 
+    public String getRole() {
+        return role;
+    }
+
     public void setName(String name) {
         this.name = name;
     }
@@ -41,5 +48,9 @@ public class RegisterRequest {
 
     public void setPassword(String password) {
         this.password = password;
+    }
+
+    public void setRole(String role) {
+        this.role = role;
     }
 }

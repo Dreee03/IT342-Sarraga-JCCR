@@ -2,94 +2,62 @@ import { useState } from "react";
 import Login from "./pages/LoginPage";
 import Register from "./pages/Register";
 import AuthTabs from "./components/AuthTabs";
-
-const dashboardStyles = {
-  wrapper: {
-    textAlign: "left",
-    display: "flex",
-    flexDirection: "column",
-    gap: "16px"
-  },
-  card: {
-    padding: "16px",
-    borderRadius: "10px",
-    background: "#eff6ff",
-    color: "#1e3a8a"
-  },
-  button: {
-    padding: "12px",
-    border: "none",
-    borderRadius: "8px",
-    background: "#2563eb",
-    color: "#ffffff",
-    fontSize: "15px",
-    fontWeight: 600,
-    cursor: "pointer"
-  }
-};
+import MarketplaceDashboard from "./components/MarketplaceDashboard";
 
 function App() {
-const [page, setPage] = useState("login");
-const [loggedInUser, setLoggedInUser] = useState(null);
+  const [page, setPage] = useState("login");
+  const [loggedInUser, setLoggedInUser] = useState(null);
+  const isAuthenticated = Boolean(loggedInUser);
 
-const handleLoginSuccess = (email) => {
-setLoggedInUser(email);
-};
+  const handleLoginSuccess = (user) => {
+    setLoggedInUser(user);
+  };
 
-const handleLogout = () => {
-setLoggedInUser(null);
-setPage("login");
-};
+  const handleLogout = () => {
+    setLoggedInUser(null);
+    setPage("login");
+  };
 
-return (
-<div
-style={{
-display: "flex",
-justifyContent: "center",
-alignItems: "center",
-minHeight: "100vh",
-background: "#0f172a"
-}}
->
-<div
-style={{
-background: "#ffffff",
-padding: "30px",
-borderRadius: "12px",
-width: "360px",
-boxShadow: "0 10px 25px rgba(0,0,0,0.2)"
-}}
->
-<h2 style={{ textAlign: "center", marginBottom: "20px" }}>
-JCCR Car Rental
-</h2>
-    {loggedInUser ? (
-      <div style={dashboardStyles.wrapper}>
-        <div style={dashboardStyles.card}>
-          <h3 style={{ marginTop: 0, marginBottom: "8px" }}>Welcome to JCCR Car Rental</h3>
-          <p style={{ margin: 0 }}>Logged in as {loggedInUser}</p>
+  return (
+    <main className={`lux-shell ${isAuthenticated ? "market-live" : ""}`}>
+      <section className="lux-halo" />
+
+      <section className={`lux-stage ${isAuthenticated ? "market-live" : ""}`}>
+        {!isAuthenticated ? (
+          <div className="lux-brand-block">
+            <p className="lux-kicker">Premium Mobility Platform</p>
+            <h1>JCCR Car Rental</h1>
+            <p className="lux-subcopy">
+              Elegant booking experiences, secured authentication, and a polished client dashboard.
+            </p>
+          </div>
+        ) : null}
+
+        <div className={`lux-panel ${isAuthenticated ? "market-live" : ""}`}>
+          <svg className="lux-panel-ornament" viewBox="0 0 220 220" aria-hidden="true">
+            <circle cx="110" cy="110" r="92" />
+            <circle cx="110" cy="110" r="66" />
+            <path d="M36 110h148M110 36v148" />
+          </svg>
+
+          {loggedInUser ? (
+            <MarketplaceDashboard user={loggedInUser} onLogout={handleLogout} />
+          ) : (
+            <>
+              <AuthTabs page={page} setPage={setPage} />
+              <div key={page} className={`lux-auth-switch ${page}`}>
+                {page === "login" ? (
+                  <Login onLoginSuccess={handleLoginSuccess} />
+                ) : (
+                  <Register onRegistered={() => setPage("login")} />
+                )}
+              </div>
+            </>
+          )}
         </div>
-        <div style={dashboardStyles.card}>
-          <p style={{ marginTop: 0, marginBottom: "8px" }}>You have successfully entered the system.</p>
-          <p style={{ margin: 0 }}>Phase 1 authentication is active and connected to the database.</p>
-        </div>
-        <button type="button" style={dashboardStyles.button} onClick={handleLogout}>
-          Logout
-        </button>
-      </div>
-    ) : (
-      <>
-        <AuthTabs page={page} setPage={setPage} />
-        {page === "login" ? (
-          <Login onLoginSuccess={handleLoginSuccess} />
-        ) : (
-          <Register onRegistered={() => setPage("login")} />
-        )}
-      </>
-    )}
-  </div>
-</div>
-);
+      </section>
+    </main>
+  );
 }
 
 export default App;
