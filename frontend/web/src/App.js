@@ -1,95 +1,69 @@
 import { useState } from "react";
-import Login from "./pages/LoginPage";
-import Register from "./pages/Register";
-import AuthTabs from "./components/AuthTabs";
-
-const dashboardStyles = {
-  wrapper: {
-    textAlign: "left",
-    display: "flex",
-    flexDirection: "column",
-    gap: "16px"
-  },
-  card: {
-    padding: "16px",
-    borderRadius: "10px",
-    background: "#eff6ff",
-    color: "#1e3a8a"
-  },
-  button: {
-    padding: "12px",
-    border: "none",
-    borderRadius: "8px",
-    background: "#2563eb",
-    color: "#ffffff",
-    fontSize: "15px",
-    fontWeight: 600,
-    cursor: "pointer"
-  }
-};
+import LandingPage from "./features/landing/LandingPage";
+import AuthTabs from "./features/auth/components/AuthTabs";
+import LoginPage from "./features/auth/pages/LoginPage";
+import RegisterPage from "./features/auth/pages/RegisterPage";
+import DashboardPage from "./features/dashboard/DashboardPage";
+import { authShellStyles } from "./features/auth/AuthShellStyles";
 
 function App() {
-const [page, setPage] = useState("login");
-const [loggedInUser, setLoggedInUser] = useState(null);
+  const [page, setPage] = useState("landing");
+  const [loggedInUser, setLoggedInUser] = useState(null);
+  const [loggedInRole, setLoggedInRole] = useState(null);
 
-const handleLoginSuccess = (email) => {
-setLoggedInUser(email);
-};
+  const handleLoginSuccess = (email, role) => {
+    setLoggedInUser(email);
+    setLoggedInRole(role);
+  };
 
-const handleLogout = () => {
-setLoggedInUser(null);
-setPage("login");
-};
+  const handleLogout = () => {
+    setLoggedInUser(null);
+    setLoggedInRole(null);
+    setPage("landing");
+  };
 
-return (
-<div
-style={{
-display: "flex",
-justifyContent: "center",
-alignItems: "center",
-minHeight: "100vh",
-background: "#0f172a"
-}}
->
-<div
-style={{
-background: "#ffffff",
-padding: "30px",
-borderRadius: "12px",
-width: "360px",
-boxShadow: "0 10px 25px rgba(0,0,0,0.2)"
-}}
->
-<h2 style={{ textAlign: "center", marginBottom: "20px" }}>
-JCCR Car Rental
-</h2>
-    {loggedInUser ? (
-      <div style={dashboardStyles.wrapper}>
-        <div style={dashboardStyles.card}>
-          <h3 style={{ marginTop: 0, marginBottom: "8px" }}>Welcome to JCCR Car Rental</h3>
-          <p style={{ margin: 0 }}>Logged in as {loggedInUser}</p>
-        </div>
-        <div style={dashboardStyles.card}>
-          <p style={{ marginTop: 0, marginBottom: "8px" }}>You have successfully entered the system.</p>
-          <p style={{ margin: 0 }}>Phase 1 authentication is active and connected to the database.</p>
-        </div>
-        <button type="button" style={dashboardStyles.button} onClick={handleLogout}>
-          Logout
-        </button>
+  const openLogin = () => setPage("login");
+  const openRegister = () => setPage("register");
+  const openLanding = () => setPage("landing");
+
+  if (loggedInUser) {
+    return <DashboardPage userEmail={loggedInUser} userRole={loggedInRole || "CUSTOMER"} onLogout={handleLogout} />;
+  }
+
+  if (page === "landing") {
+    return <LandingPage onLoginClick={openLogin} onSignUpClick={openRegister} />;
+  }
+
+  return (
+    <div style={authShellStyles.app}>
+      <div style={authShellStyles.shell}>
+        <section style={authShellStyles.panel}>
+          <button
+            type="button"
+            onClick={openLanding}
+            style={{
+              marginBottom: "18px",
+              border: "none",
+              background: "transparent",
+              color: "#b58c1d",
+              fontWeight: 700,
+              cursor: "pointer",
+              padding: 0,
+              textAlign: "left"
+            }}
+          >
+            Back to landing
+          </button>
+          <AuthTabs page={page} setPage={setPage} />
+          {page === "login" ? (
+            <LoginPage onLoginSuccess={handleLoginSuccess} />
+          ) : (
+            <RegisterPage onRegistered={() => setPage("login")} />
+          )}
+        </section>
       </div>
-    ) : (
-      <>
-        <AuthTabs page={page} setPage={setPage} />
-        {page === "login" ? (
-          <Login onLoginSuccess={handleLoginSuccess} />
-        ) : (
-          <Register onRegistered={() => setPage("login")} />
-        )}
-      </>
-    )}
-  </div>
-</div>
-);
+    </div>
+  );
 }
 
 export default App;
