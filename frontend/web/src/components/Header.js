@@ -160,7 +160,7 @@ const styles = {
     alignItems: "center",
     gap: "0.75rem",
     minWidth: 0,
-    flex: "0 0 auto"
+    flex: "1 1 0%"
   },
   brand: {
     display: "flex",
@@ -228,7 +228,7 @@ const styles = {
     gap: "0.625rem",
     flexWrap: "nowrap",
     justifyContent: "center",
-    flex: "1 1 auto",
+    flex: "1 1 0%",
     minWidth: 0,
     overflowX: "auto"
   },
@@ -250,9 +250,10 @@ const styles = {
   userArea: {
     display: "flex",
     alignItems: "center",
+    justifyContent: "flex-end",
     gap: "0.75rem",
-    flexShrink: 0,
-    marginLeft: "auto",
+    flex: "1 1 0%",
+    minWidth: 0,
     position: "relative"
   },
   avatarButton: {
