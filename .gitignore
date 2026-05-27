@@ -40,3 +40,9 @@ data/
 .env
 .env.*
 !.env.example
+visily-multiscreens.pdf
+mobile/local.properties
+mobile/.gradle/
+mobile/local.properties
+mobile/.gradle/
+visily-multiscreens.pdf

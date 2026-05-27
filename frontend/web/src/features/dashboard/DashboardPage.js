@@ -1,69 +1,114 @@
-import { useMemo, useState } from "react";
-import BookingForm from "../rental/BookingForm";
-import MapView from "../rental/MapView";
+import { useMemo, useState, useEffect } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import Layout from "../../components/Layout";
+import BookingModal from "../../components/BookingModal";
+import BookingPage from "../rental/pages/BookingPage";
+import DestinationsPage from "../rental/pages/DestinationsPage";
+import CalendarPage from "../rental/pages/CalendarPage";
+import LivePickupsPage from "../rental/pages/LivePickupsPage";
+import FleetManagementPage from "../rental/pages/FleetManagementPage";
+import ProfilePage from "../profile/ProfilePage";
+import AdminDashboard from "../admin/AdminDashboard";
+import DashboardHub from "./DashboardHub";
+import api from "../../lib/api";
 
-const featuredVehicles = [
-  {
-    id: 101,
-    makeModel: "BMW M3 Series Limited",
-    location: "Alabang, Muntinlupa",
-    pricePerDay: 8800,
-    status: "Manual",
-    tone: "linear-gradient(135deg, #235d7e, #7fc7ff)"
-  },
-  {
-    id: 102,
-    makeModel: "BMW X3 Sport Package",
-    location: "Makati, Metro Manila",
-    pricePerDay: 8400,
-    status: "Automatic",
-    tone: "linear-gradient(135deg, #2f3a4f, #8ca2c7)"
-  },
-  {
-    id: 103,
-    makeModel: "Porsche Carrera GT 911",
-    location: "Bonifacio Global City",
-    pricePerDay: 9400,
-    status: "Premium",
-    tone: "linear-gradient(135deg, #8f6a00, #ffd84d)"
-  },
-  {
-    id: 104,
-    makeModel: "BMW Deleo Liana",
-    location: "Pasig City",
-    pricePerDay: 7600,
-    status: "Manual",
-    tone: "linear-gradient(135deg, #18242f, #5f7188)"
-  },
-  {
-    id: 105,
-    makeModel: "Maximuside M3 1494K",
-    location: "Quezon City",
-    pricePerDay: 7900,
-    status: "Sedan",
-    tone: "linear-gradient(135deg, #38464d, #a5b7c3)"
-  },
-  {
-    id: 106,
-    makeModel: "Fiat Kareyhightry",
-    location: "Taguig City",
-    pricePerDay: 7200,
-    status: "Compact",
-    tone: "linear-gradient(135deg, #3c3025, #a58a5e)"
+const featuredVehicles = [];
+
+const locationByModel = {
+  "BMW M3 Series Limited": "Makati CBD",
+  "BMW X3 Sport Package": "Bonifacio Global City",
+  "Porsche Carrera GT 911": "Alabang, Muntinlupa",
+  "BMW Deleo Liana": "Pasig City",
+  "Maximuside M3 1494K": "Quezon City",
+  "Fiat Kareyhightry": "Taguig City"
+};
+
+const toneByModel = {
+  "BMW M3 Series Limited": "linear-gradient(135deg, #235d7e, #7fc7ff)",
+  "BMW X3 Sport Package": "linear-gradient(135deg, #2f3a4f, #8ca2c7)",
+  "Porsche Carrera GT 911": "linear-gradient(135deg, #8f6a00, #ffd84d)",
+  "BMW Deleo Liana": "linear-gradient(135deg, #18242f, #5f7188)",
+  "Maximuside M3 1494K": "linear-gradient(135deg, #38464d, #a5b7c3)",
+  "Fiat Kareyhightry": "linear-gradient(135deg, #3c3025, #a58a5e)"
+};
+
+function normalizeVehicle(vehicle, index = 0) {
+  const normalizedName = (vehicle.makeModel || "").toUpperCase();
+  const category = (vehicle.vehicleType || "").toUpperCase().includes("SUV") || normalizedName.includes("X3") || normalizedName.includes("SUV")
+    ? "SUV"
+    : normalizedName.includes("PORSCHE") || normalizedName.includes("GT")
+      ? "LUXURY"
+      : "SEDAN";
+  const transmission = vehicle.transmission || (normalizedName.includes("MANUAL") ? "MANUAL" : "AUTOMATIC");
+  return {
+    id: vehicle.id,
+    makeModel: vehicle.makeModel,
+    location: locationByModel[vehicle.makeModel] || "Verified pickup area",
+    pricePerDay: Number(vehicle.pricePerDay || 0),
+    status: "Available",
+    category,
+    vehicleType: vehicle.vehicleType || category,
+    transmission,
+    seaters: Number(vehicle.seaters || (category === "SUV" ? 7 : 4)),
+    description: vehicle.description || "",
+    fuelType: category === "LUXURY" ? "Premium" : "Gasoline",
+    tone: toneByModel[vehicle.makeModel] || (featuredVehicles.length ? featuredVehicles[index % featuredVehicles.length].tone : "#222"),
+    imageDataUrl: vehicle.imageDataUrl || "",
+    latitude: vehicle.latitude,
+    longitude: vehicle.longitude
+  };
+}
+
+function pathToSection(pathname) {
+  switch (pathname) {
+    case "/dashboard":
+      return "dashboard";
+    case "/booking":
+      return "booking";
+    case "/destinations":
+      return "destinations";
+    case "/fleet":
+      return "fleet";
+    case "/calendar":
+      return "calendar";
+    case "/live-pickups":
+      return "live-pickups";
+    case "/admin":
+      return "admin";
+    case "/profile":
+      return "profile";
+    case "/support":
+      return "support";
+    case "/":
+    default:
+      return "dashboard";
   }
-];
+}
 
-const quickStats = [
-  { label: "Available today", value: "24" },
-  { label: "Reservations", value: "18" },
-  { label: "Active pickups", value: "06" }
-];
-
-const recentActivity = [
-  { title: "Booking confirmed", detail: "BMW M3 Series Limited reserved for tomorrow morning." },
-  { title: "Pickup updated", detail: "City pickup point moved closer to BGC." },
-  { title: "New review", detail: "Customer feedback added for the Carrera GT 911." }
-];
+function sectionToPath(section) {
+  switch (section) {
+    case "dashboard":
+      return "/dashboard";
+    case "booking":
+      return "/booking";
+    case "destinations":
+      return "/destinations";
+    case "fleet":
+      return "/fleet";
+    case "calendar":
+      return "/calendar";
+    case "live-pickups":
+      return "/live-pickups";
+    case "admin":
+      return "/admin";
+    case "profile":
+      return "/profile";
+    case "support":
+      return "/support";
+    default:
+      return "/dashboard";
+  }
+}
 
 const styles = {
   page: {
@@ -154,22 +199,81 @@ const styles = {
     gap: "12px",
     marginLeft: "auto"
   },
-  search: {
+  marketplaceSearchbar: {
     display: "flex",
     alignItems: "center",
     gap: "10px",
-    minWidth: "240px",
-    padding: "10px 14px",
+    width: "100%",
+    boxSizing: "border-box",
+    height: "48px",
+    minHeight: "48px",
+    padding: "0 1rem 0 1rem",
     borderRadius: "999px",
-    border: "1px solid rgba(212, 175, 55, 0.18)",
-    background: "rgba(255, 255, 255, 0.04)"
+    border: "1px solid rgba(212,175,55,0.18)",
+    background: "linear-gradient(180deg, rgba(10,10,10,0.98), rgba(24,24,24,0.95))",
+    boxShadow: "0 16px 34px rgba(0,0,0,0.28)",
+    backdropFilter: "blur(12px)"
+  },
+  marketplaceSearchIcon: {
+    color: "#d4af37",
+    fontSize: "1.2rem",
+    lineHeight: 1
   },
   searchInput: {
     border: "none",
     outline: "none",
     background: "transparent",
     color: "#f8fafc",
+    fontSize: "1rem",
+    lineHeight: 1.2,
     width: "100%"
+  },
+  marketplaceSearchButton: {
+    border: "1px solid rgba(212,175,55,0.24)",
+    borderRadius: "999px",
+    background: "linear-gradient(135deg, #d4af37, #b58c1d)",
+    color: "#111111",
+    fontWeight: 900,
+    height: "34px",
+    padding: "0 0.9rem",
+    fontSize: "0.92rem"
+  },
+  marketplaceFeatureCard: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: "0.75rem",
+    width: "100%",
+    boxSizing: "border-box",
+    height: "48px",
+    minHeight: "48px",
+    padding: "0 1rem",
+    borderRadius: "1.2rem",
+    border: "1px solid rgba(212,175,55,0.16)",
+    background: "linear-gradient(135deg, rgba(10,10,10,0.98), rgba(24,24,24,0.92))",
+    color: "#d1d5db"
+  },
+  marketplaceFeatureTitle: {
+    margin: 0,
+    color: "#f8fafc",
+    fontSize: "0.92rem",
+    fontWeight: 800,
+    whiteSpace: "nowrap"
+  },
+  marketplaceFeatureText: {
+    margin: 0,
+    lineHeight: 1.4,
+    color: "#9ca3af",
+    whiteSpace: "nowrap"
+  },
+  marketplaceFeatureBadge: {
+    borderRadius: "999px",
+    border: "1px solid rgba(212,175,55,0.22)",
+    background: "rgba(212,175,55,0.12)",
+    color: "#f8fafc",
+    fontWeight: 800,
+    padding: "0.35rem 0.7rem",
+    whiteSpace: "nowrap"
   },
   profileChip: {
     display: "flex",
@@ -179,6 +283,62 @@ const styles = {
     borderRadius: "999px",
     border: "1px solid rgba(212, 175, 55, 0.22)",
     background: "rgba(255, 255, 255, 0.04)"
+  },
+  profileTrigger: {
+    border: "1px solid rgba(212, 175, 55, 0.22)",
+    background: "rgba(255, 255, 255, 0.04)",
+    cursor: "pointer",
+    color: "inherit",
+    width: "100%",
+    justifyContent: "flex-start"
+  },
+  userMenu: {
+    position: "relative",
+    display: "grid",
+    gap: "8px"
+  },
+  profileTriggerLabel: {
+    display: "grid",
+    gap: "2px",
+    textAlign: "left"
+  },
+  profileTriggerName: {
+    margin: 0,
+    fontSize: "12px",
+    fontWeight: 800,
+    color: "#f8fafc"
+  },
+  profileTriggerRole: {
+    margin: 0,
+    fontSize: "11px",
+    color: "#9ca3af"
+  },
+  userMenuDropdown: {
+    position: "absolute",
+    top: "calc(100% + 8px)",
+    right: 0,
+    minWidth: "220px",
+    padding: "8px",
+    borderRadius: "18px",
+    border: "1px solid rgba(212, 175, 55, 0.18)",
+    background: "rgba(10, 10, 10, 0.98)",
+    boxShadow: "0 18px 42px rgba(0, 0, 0, 0.42)",
+    zIndex: 20,
+    display: "grid",
+    gap: "8px"
+  },
+  userMenuItem: {
+    border: "none",
+    background: "transparent",
+    color: "#f8fafc",
+    padding: "12px 14px",
+    borderRadius: "12px",
+    fontWeight: 700,
+    textAlign: "left",
+    cursor: "pointer"
+  },
+  userMenuItemDanger: {
+    color: "#fca5a5"
   },
   avatar: {
     width: "34px",
@@ -292,34 +452,68 @@ const styles = {
     padding: "18px",
     borderRadius: "22px",
     border: "1px solid rgba(212, 175, 55, 0.2)",
-    background: "linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(245, 245, 245, 0.94))",
-    color: "#111111"
+    background: "linear-gradient(180deg, rgba(17,24,39,0.98), rgba(31,41,55,0.95))",
+    color: "#f8fafc"
   },
   statValue: {
     margin: 0,
     fontSize: "2rem",
     lineHeight: 1,
     fontWeight: 900,
-    color: "#111111"
+    color: "#f8fafc"
   },
   statLabel: {
     margin: "8px 0 0",
     fontSize: "13px",
-    color: "#4b5563",
+    color: "#cbd5e1",
     lineHeight: 1.5
   },
   contentGrid: {
     display: "grid",
-    gridTemplateColumns: "minmax(0, 1.65fr) minmax(320px, 0.9fr)",
+    gridTemplateColumns: "minmax(260px, 320px) minmax(0, 1fr)",
     gap: "18px",
     alignItems: "start"
+  },
+  filterCard: {
+    padding: "22px",
+    borderRadius: "22px",
+    border: "1px solid rgba(212, 175, 55, 0.16)",
+    background: "linear-gradient(180deg, rgba(17,24,39,0.98), rgba(31,41,55,0.95))",
+    boxShadow: "0 14px 36px rgba(15, 23, 42, 0.18)",
+    color: "#f8fafc",
+    display: "grid",
+    gap: "14px",
+    position: "sticky",
+    top: "106px"
+  },
+  filterTitle: {
+    margin: 0,
+    fontSize: "17px",
+    fontWeight: 800,
+    color: "#f8fafc"
+  },
+  filterGroup: {
+    display: "grid",
+    gap: "10px"
+  },
+  checkboxLabel: {
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
+    fontSize: "13px",
+    color: "#e5e7eb",
+    fontWeight: 600
+  },
+  rangeInput: {
+    width: "100%",
+    accentColor: "#f97316"
   },
   sectionCard: {
     padding: "24px",
     borderRadius: "26px",
-    border: "1px solid rgba(212, 175, 55, 0.12)",
-    background: "linear-gradient(180deg, rgba(12,12,12,0.96), rgba(7,7,7,0.92))",
-    boxShadow: "0 18px 48px rgba(0, 0, 0, 0.5)",
+    border: "1px solid rgba(212, 175, 55, 0.16)",
+    background: "linear-gradient(180deg, rgba(17,24,39,0.98), rgba(31,41,55,0.95))",
+    boxShadow: "0 18px 48px rgba(15, 23, 42, 0.18)",
     color: "#f8fafc"
   },
   sectionHeader: {
@@ -338,29 +532,53 @@ const styles = {
   sectionMeta: {
     margin: 0,
     fontSize: "13px",
-    color: "#6b7280"
+    color: "#cbd5e1"
   },
   cardsGrid: {
     display: "grid",
-    gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-    gap: "14px"
+    gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+    gap: "16px"
   },
   vehicleCard: {
-    position: "relative",
-    overflow: "hidden",
-    minHeight: "280px",
+    display: "grid",
+    gridTemplateRows: "auto auto auto auto 1fr auto",
+    minHeight: "350px",
     padding: "16px",
-    borderRadius: "24px",
-    border: "1px solid rgba(212, 175, 55, 0.12)",
-    background: "linear-gradient(180deg, rgba(18,18,18,0.96), rgba(12,12,12,0.92))",
-    boxShadow: "0 20px 44px rgba(0, 0, 0, 0.6)"
+    borderRadius: "18px",
+    border: "1px solid rgba(212,175,55,0.18)",
+    background: "linear-gradient(180deg, rgba(10,10,10,0.98), rgba(31,41,55,0.95))",
+    boxShadow: "0 12px 30px rgba(15, 23, 42, 0.18)",
+    gap: "10px"
+  },
+  cardTop: {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    gap: "10px"
   },
   vehicleArt: {
-    height: "128px",
-    borderRadius: "18px",
-    marginBottom: "14px",
+    height: "120px",
+    borderRadius: "14px",
     position: "relative",
-    overflow: "hidden"
+    overflow: "hidden",
+    display: "grid",
+    placeItems: "center",
+    backgroundSize: "cover",
+    backgroundPosition: "center center",
+    backgroundRepeat: "no-repeat"
+  },
+  vehicleImage: {
+    width: "100%",
+    height: "100%",
+    objectFit: "cover",
+    position: "absolute",
+    inset: 0
+  },
+  vehicleArtLetter: {
+    fontSize: "34px",
+    color: "#ffffff",
+    fontWeight: 900,
+    textShadow: "0 4px 14px rgba(0,0,0,0.3)"
   },
   vehicleBubble: {
     position: "absolute",
@@ -375,21 +593,52 @@ const styles = {
     margin: 0,
     fontSize: "16px",
     fontWeight: 800,
-    lineHeight: 1.25
+    lineHeight: 1.25,
+    color: "#f8fafc"
   },
   vehicleLocation: {
     margin: "6px 0 0",
     fontSize: "13px",
-    color: "#6b7280"
+    color: "#cbd5e1"
+  },
+  vehicleDescription: {
+    margin: "2px 0 0",
+    fontSize: "12px",
+    color: "#cbd5e1",
+    lineHeight: 1.5
+  },
+  specsRow: {
+    display: "grid",
+    gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+    gap: "8px"
+  },
+  specPill: {
+    borderRadius: "10px",
+    border: "1px solid rgba(255,255,255,0.08)",
+    background: "rgba(255,255,255,0.04)",
+    padding: "8px",
+    fontSize: "12px",
+    color: "#e5e7eb",
+    textAlign: "center",
+    fontWeight: 700
   },
   vehicleMeta: {
     display: "flex",
     alignItems: "center",
     justifyContent: "space-between",
     gap: "10px",
-    marginTop: "12px",
     fontSize: "13px",
-    color: "#4b5563"
+    color: "#cbd5e1",
+    marginTop: "auto"
+  },
+  vehicleMetaLeft: {
+    minHeight: "1px"
+  },
+  vehicleActions: {
+    display: "flex",
+    gap: "8px",
+    flexWrap: "wrap",
+    justifyContent: "flex-end"
   },
   vehiclePill: {
     display: "inline-flex",
@@ -397,69 +646,54 @@ const styles = {
     justifyContent: "center",
     padding: "6px 10px",
     borderRadius: "999px",
-    border: "1px solid rgba(212, 175, 55, 0.18)",
-    background: "rgba(212, 175, 55, 0.1)",
-    color: "#7a5a00",
+    border: "1px solid rgba(212,175,55,0.22)",
+    background: "rgba(212,175,55,0.12)",
+    color: "#f8fafc",
     fontWeight: 700,
     fontSize: "12px"
   },
   vehicleButton: {
     width: "100%",
-    marginTop: "14px",
-    padding: "10px 14px",
+    padding: "11px 14px",
     border: "none",
     borderRadius: "12px",
+    background: "linear-gradient(135deg, #f97316, #fb923c)",
+    color: "#ffffff",
+    fontWeight: 800,
+    cursor: "pointer"
+  },
+  reserveButton: {
+    padding: "10px 12px",
+    borderRadius: "12px",
+    border: "1px solid rgba(249, 115, 22, 0.22)",
+    background: "#fff7ed",
+    color: "#9a3412",
+    fontWeight: 800,
+    cursor: "pointer"
+  },
+  bookNowButton: {
+    padding: "10px 12px",
+    borderRadius: "12px",
+    border: "none",
     background: "linear-gradient(135deg, #d4af37, #b58c1d)",
     color: "#111111",
     fontWeight: 800,
     cursor: "pointer"
   },
-  sidebar: {
-    display: "grid",
-    gap: "18px"
-  },
-  panelDark: {
+  reservationCard: {
     padding: "22px",
     borderRadius: "26px",
-    border: "1px solid rgba(212, 175, 55, 0.2)",
-    background:
-      "linear-gradient(180deg, rgba(12, 12, 12, 0.96), rgba(7, 7, 7, 0.92))",
-    boxShadow: "0 18px 50px rgba(0, 0, 0, 0.35)",
-    color: "#f8fafc"
-  },
-  panelLight: {
-    padding: "22px",
-    borderRadius: "26px",
-    border: "1px solid rgba(212, 175, 55, 0.12)",
-    background: "linear-gradient(180deg, rgba(14,14,14,0.96), rgba(10,10,10,0.92))",
-    boxShadow: "0 18px 48px rgba(0, 0, 0, 0.45)",
-    color: "#f8fafc"
-  },
-  activityList: {
-    display: "grid",
-    gap: "12px"
-  },
-  activityItem: {
-    padding: "12px 14px",
-    borderRadius: "16px",
-    background: "rgba(255, 255, 255, 0.04)",
-    border: "1px solid rgba(212, 175, 55, 0.12)"
-  },
-  activityTitle: {
-    margin: 0,
-    fontSize: "14px",
-    fontWeight: 800
-  },
-  activityDetail: {
-    margin: "6px 0 0",
-    fontSize: "13px",
-    lineHeight: 1.5,
-    color: "#d1d5db"
+    border: "1px solid rgba(212, 175, 55, 0.16)",
+    background: "linear-gradient(180deg, rgba(17,24,39,0.98), rgba(31,41,55,0.95))",
+    boxShadow: "0 18px 48px rgba(15, 23, 42, 0.18)",
+    color: "#f8fafc",
+    marginTop: "18px"
   },
   mapWrap: {
     borderRadius: "20px",
     overflow: "hidden",
-    border: "1px solid rgba(212, 175, 55, 0.18)"
+    border: "1px solid rgba(249, 115, 22, 0.18)",
+    minHeight: "250px"
   },
   bookingWrap: {
     marginTop: "14px"
@@ -468,200 +702,402 @@ const styles = {
     margin: 0,
     padding: "12px 14px",
     borderRadius: "14px",
-    background: "rgba(212, 175, 55, 0.1)",
-    border: "1px solid rgba(212, 175, 55, 0.18)",
-    color: "#7a5a00",
+    background: "rgba(255,255,255,0.04)",
+    border: "1px solid rgba(212,175,55,0.16)",
+    color: "#e5e7eb",
     fontSize: "14px"
   }
 };
 
 function DashboardPage({ userEmail, userRole, onLogout }) {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const initialSection = pathToSection(typeof window !== "undefined" ? window.location.pathname : "/");
   const [query, setQuery] = useState("");
-  const [selectedVehicle, setSelectedVehicle] = useState(featuredVehicles[0]);
+  const [selectedVehicle, setSelectedVehicle] = useState(null);
+  const [inventory, setInventory] = useState([]);
   const [bookingNote, setBookingNote] = useState("");
+  const [activeSection, setActiveSection] = useState(initialSection);
+  const [activeBooking, setActiveBooking] = useState(null);
+  const [bookingModalVehicle, setBookingModalVehicle] = useState(null);
+  const [bookingMode, setBookingMode] = useState("RESERVATION");
+  const [selectedLocation, setSelectedLocation] = useState("All Locations");
+  const [categoryFilter] = useState({ SEDAN: true, LUXURY: true, SUV: true });
+  const [maxDailyRate] = useState(10000);
+  const [isMobile, setIsMobile] = useState(typeof window !== "undefined" ? window.innerWidth < 1080 : false);
+  const [pendingCount, setPendingCount] = useState(0);
+  const [bookingRefreshTick, setBookingRefreshTick] = useState(0);
+  const normalizedRole = userRole || "CUSTOMER";
+  const sectionStorageKey = `jccr_activeSection_${normalizedRole}`;
+  const canManageCalendar = normalizedRole === "CAR_OWNER" || normalizedRole === "ADMINISTRATOR";
+  const canManageFleet = canManageCalendar;
+  const canViewAdminDashboard = normalizedRole === "ADMINISTRATOR";
+  const goToSection = (section) => {
+    setActiveSection(section);
+    navigate(sectionToPath(section), { replace: true });
+  };
+
+  useEffect(() => {
+    const onResize = () => setIsMobile(window.innerWidth < 1080);
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+
+  useEffect(() => {
+    setActiveSection(pathToSection(location.pathname));
+  }, [location.pathname]);
+
+  useEffect(() => {
+    const savedSection = localStorage.getItem(sectionStorageKey);
+    if (!location.pathname || location.pathname === "/") {
+      if (savedSection) {
+        navigate(sectionToPath(savedSection), { replace: true });
+        return;
+      }
+      navigate(sectionToPath(canViewAdminDashboard ? "admin" : canManageFleet ? "fleet" : "dashboard"), { replace: true });
+    }
+  }, [canManageFleet, canViewAdminDashboard, location.pathname, navigate, sectionStorageKey]);
+
+  useEffect(() => {
+    let isMounted = true;
+
+    fetch("/api/rental/cars")
+      .then((response) => response.json())
+      .then((data) => {
+        if (!isMounted) {
+          return;
+        }
+
+        const cars = Array.isArray(data) ? data.map(normalizeVehicle) : [];
+        setInventory(cars);
+      })
+      .catch(() => {
+        if (isMounted) {
+          setInventory([]);
+        }
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  // fetch pending bookings count for owners/admins so we can show a notification badge
+  useEffect(() => {
+    let mounted = true;
+    let intervalId = null;
+
+    async function fetchPending() {
+      try {
+        const resp = await fetch(`/api/rental/bookings?ownerEmail=${encodeURIComponent(userEmail || "")}&&pendingOnly=true`);
+        const data = await resp.json();
+        if (mounted) {
+          setPendingCount(Array.isArray(data) ? data.length : 0);
+        }
+      } catch (e) {
+        if (mounted) setPendingCount(0);
+      }
+    }
+
+    if (canManageFleet && userEmail) {
+      fetchPending();
+      intervalId = setInterval(fetchPending, 20000);
+    }
+
+    return () => {
+      mounted = false;
+      if (intervalId) clearInterval(intervalId);
+    };
+  }, [canManageFleet, userEmail]);
+
+  useEffect(() => {
+    if (inventory.length === 0) {
+      return;
+    }
+
+    setSelectedVehicle((current) => {
+      if (current && inventory.some((vehicle) => vehicle.id === current.id)) {
+        return current;
+      }
+
+      return inventory[0];
+    });
+  }, [inventory]);
+
+  useEffect(() => {
+    localStorage.setItem(sectionStorageKey, activeSection);
+    if (activeSection === "profile") {
+      window.history.pushState({}, "", "/profile");
+    } else if (window.location.pathname === "/profile") {
+      window.history.pushState({}, "", "/");
+    }
+  }, [activeSection, sectionStorageKey]);
+
+  const locationOptions = useMemo(() => {
+    const allLocations = Array.from(new Set(inventory.map((vehicle) => vehicle.location).filter(Boolean)));
+    return ["All Locations", ...allLocations];
+  }, [inventory]);
 
   const visibleVehicles = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
+    const source = inventory;
 
-    if (!normalizedQuery) {
-      return featuredVehicles;
-    }
-
-    return featuredVehicles.filter((vehicle) => {
-      return [vehicle.makeModel, vehicle.location, vehicle.status]
+    return source.filter((vehicle) => {
+      const textMatch = !normalizedQuery || [vehicle.makeModel, vehicle.location, vehicle.status]
         .join(" ")
         .toLowerCase()
         .includes(normalizedQuery);
+
+      const locationMatch = selectedLocation === "All Locations" || vehicle.location === selectedLocation;
+      const categoryMatch = Boolean(categoryFilter[vehicle.category || "SEDAN"]);
+      const rateMatch = Number(vehicle.pricePerDay || 0) <= Number(maxDailyRate);
+
+      return textMatch && locationMatch && categoryMatch && rateMatch;
     });
-  }, [query]);
+  }, [categoryFilter, inventory, maxDailyRate, query, selectedLocation]);
 
-  const handleBooked = () => {
-    setBookingNote("Reservation request submitted. The rental team will confirm the booking shortly.");
-  };
-
-  return (
-    <div style={styles.page}>
-      <div style={styles.shell}>
-        <header style={styles.nav}>
-          <div style={styles.brand}>
-            <div style={styles.mark}>J</div>
-            <div style={styles.brandCopy}>
-              <p style={styles.brandName}>JCCR Drive</p>
-              <p style={styles.brandMeta}>Premium rentals and bookings</p>
-            </div>
-          </div>
-
-          <nav style={styles.navLinks} aria-label="Dashboard navigation">
-            <button type="button" className="btn btn-primary">Discover</button>
-            <button type="button" className="btn btn-ghost">Fleet</button>
-            <button type="button" className="btn btn-ghost">Bookings</button>
-            <button type="button" className="btn btn-ghost">Support</button>
-          </nav>
-
-          <div style={styles.navActions}>
-            <label style={styles.search} aria-label="Search vehicles">
-              <span style={{ color: "#9ca3af", fontSize: "13px" }}>⌕</span>
-              <input
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                style={styles.searchInput}
-                placeholder="Search car type"
-              />
-            </label>
-
-            <div style={styles.profileChip}>
-              <div style={styles.avatar}>{(userEmail || "J").slice(0, 1).toUpperCase()}</div>
-              <div style={styles.profileText}>
-                <p style={styles.profileName}>{userEmail || "Guest user"}</p>
-                <p style={styles.profileRole}>{userRole || "CUSTOMER"}</p>
-              </div>
-            </div>
-
-            <button type="button" style={styles.signOutButton} onClick={onLogout}>
-              Logout
+  function MarketplaceView() {
+    return (
+      <div>
+        <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "minmax(0, 1fr) minmax(0, 1fr)", gap: 14, marginBottom: 14, alignItems: "stretch" }}>
+          <div style={styles.marketplaceSearchbar}>
+            <span aria-hidden="true" style={styles.marketplaceSearchIcon}>⌕</span>
+            <input
+              aria-label="Search marketplace vehicles"
+              type="search"
+              placeholder="Search vehicles or locations"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              style={styles.searchInput}
+            />
+            <button
+              type="button"
+              style={isMobile ? { ...styles.marketplaceSearchButton, height: isMobile && window.innerWidth < 420 ? "48px" : "40px", fontSize: isMobile && window.innerWidth < 420 ? "1.02rem" : "1rem" } : styles.marketplaceSearchButton}
+              onClick={() => {}}
+            >
+              Search
             </button>
           </div>
-        </header>
 
-        <section style={styles.heroGrid}>
-          <article style={styles.heroCard}>
-            <div style={styles.heroGlow} aria-hidden="true" />
-            <p style={styles.heroEyebrow}>Discover</p>
-            <h1 style={styles.heroTitle}>Drive something worth remembering.</h1>
-            <p style={styles.heroDescription}>
-              Explore curated vehicles, keep your pickup plan visible, and move from browse to booking in a space that feels luxurious without losing clarity.
-            </p>
-
-            <div style={styles.heroActions}>
-              <button type="button" style={styles.primaryButton} onClick={() => setQuery("")}>Browse Fleet</button>
-              <button type="button" style={styles.secondaryButton} onClick={() => setSelectedVehicle(featuredVehicles[0])}>
-                Featured Picks
-              </button>
+          <div style={styles.marketplaceFeatureCard}>
+            <div>
+              <p style={styles.marketplaceFeatureTitle}>Featured today</p>
+              <p style={styles.marketplaceFeatureText}>Live pickup visibility and fast reserve flow.</p>
             </div>
-          </article>
-
-          <div style={styles.statsPanel}>
-            {quickStats.map((stat) => (
-              <article key={stat.label} style={styles.statCard}>
-                <p style={styles.statValue}>{stat.value}</p>
-                <p style={styles.statLabel}>{stat.label}</p>
-              </article>
-            ))}
+            <span style={styles.marketplaceFeatureBadge}>{visibleVehicles.length} live</span>
           </div>
-        </section>
-
-        <section style={styles.contentGrid}>
-          <article style={styles.sectionCard}>
-            <div style={styles.sectionHeader}>
-              <div>
-                <h2 style={styles.sectionTitle}>Recommended</h2>
-                <p style={styles.sectionMeta}>Curated picks matched to the current theme and booking flow.</p>
-              </div>
-              <p style={styles.sectionMeta}>{visibleVehicles.length} results</p>
+        </div>
+        <article style={styles.sectionCard}>
+          <div style={styles.sectionHeader}>
+            <div>
+              <h2 style={styles.sectionTitle}>Marketplace</h2>
+              <p style={styles.sectionMeta}>Browse available vehicles and request a reservation.</p>
             </div>
-
-            <div style={styles.cardsGrid}>
-              {visibleVehicles.map((vehicle) => (
-                <article key={vehicle.id} style={styles.vehicleCard}>
-                  <div style={{ ...styles.vehicleArt, background: vehicle.tone }}>
-                    <div style={styles.vehicleBubble} aria-hidden="true" />
+          </div>
+          <div style={{ display: "grid", gap: 14 }}>
+            <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(5, minmax(0, 1fr))", gap: 12 }}>
+              {visibleVehicles.map((v) => (
+                <article key={v.id} style={styles.vehicleCard}>
+                  <div style={styles.cardTop}>
+                    <div style={{ flex: 1 }}>
+                      <h3 style={styles.vehicleName}>{v.makeModel}</h3>
+                      <div style={styles.vehicleLocation}>{v.location}</div>
+                      {v.description ? <p style={styles.vehicleDescription}>{v.description}</p> : null}
+                    </div>
+                    <div style={{ textAlign: "right" }}>
+                      <div style={styles.vehiclePill}>{`PHP ${v.pricePerDay}/day`}</div>
+                    </div>
                   </div>
-
-                  <p style={styles.vehicleName}>{vehicle.makeModel}</p>
-                  <p style={styles.vehicleLocation}>{vehicle.location}</p>
-
+                  <div style={{ ...styles.vehicleArt, background: v.tone || "#222" }}>
+                    {v.imageDataUrl ? (
+                      <img src={v.imageDataUrl} alt={v.makeModel} style={styles.vehicleImage} />
+                    ) : (
+                      <div style={styles.vehicleArtLetter}>{v.makeModel?.slice(0,1)?.toUpperCase()}</div>
+                    )}
+                    <div style={styles.vehicleBubble} />
+                  </div>
+                  <div style={styles.specsRow}>
+                    <div style={styles.specPill}>{v.vehicleType || v.category}</div>
+                    <div style={styles.specPill}>{v.transmission}</div>
+                    <div style={styles.specPill}>{`${v.seaters || 0} seats`}</div>
+                  </div>
                   <div style={styles.vehicleMeta}>
-                    <span>{`PHP ${vehicle.pricePerDay}/day`}</span>
-                    <span style={styles.vehiclePill}>{vehicle.status}</span>
+                    <div style={styles.vehicleMetaLeft}></div>
+                    <div style={styles.vehicleActions}>
+                      {isOwnerRole ? (
+                        <>
+                          <button
+                            style={styles.reserveButton}
+                            onClick={(event) => {
+                              event.stopPropagation();
+                              goToSection("fleet");
+                            }}
+                          >
+                            Edit
+                          </button>
+                          <button
+                            style={styles.bookNowButton}
+                            onClick={(event) => {
+                              event.stopPropagation();
+                              goToSection("fleet");
+                            }}
+                          >
+                            Delete
+                          </button>
+                        </>
+                      ) : (
+                        <>
+                          <button
+                            style={styles.reserveButton}
+                            onClick={(event) => {
+                              event.stopPropagation();
+                              setSelectedVehicle(v);
+                              setBookingMode("RESERVATION");
+                              goToSection("booking");
+                            }}
+                          >
+                            Reserve
+                          </button>
+                          <button
+                            style={styles.bookNowButton}
+                            onClick={(event) => {
+                              event.stopPropagation();
+                              setSelectedVehicle(v);
+                              setBookingMode("BOOK_NOW");
+                              goToSection("booking");
+                            }}
+                          >
+                            Book Now
+                          </button>
+                        </>
+                      )}
+                    </div>
                   </div>
-
-                  <button
-                    type="button"
-                    style={styles.vehicleButton}
-                    onClick={() => {
-                      setSelectedVehicle(vehicle);
-                      setBookingNote("");
-                    }}
-                  >
-                    Book Car
-                  </button>
                 </article>
               ))}
             </div>
-          </article>
+          </div>
+        </article>
+      </div>
+    );
+  }
 
-          <aside style={styles.sidebar}>
-            <article style={styles.panelDark}>
+  const handleBooked = (booking) => {
+    setActiveBooking(booking || null);
+    setBookingNote(
+      booking?.status === "PENDING"
+        ? "Reservation request submitted. An email confirmation has been sent and the booking is waiting for approval."
+        : "Reservation request submitted. An email confirmation has been sent and the rental team will confirm the booking shortly."
+    );
+    setBookingRefreshTick((current) => current + 1);
+  };
+
+  const isOwnerRole = normalizedRole === "CAR_OWNER" || normalizedRole === "ADMINISTRATOR";
+  return (
+    <div style={styles.page}>
+      <div style={styles.shell}>
+        <Layout
+          user={{ email: userEmail, role: normalizedRole }}
+          onLogout={onLogout}
+          selectedLocation={selectedLocation}
+          locationOptions={locationOptions}
+          onLocationChange={setSelectedLocation}
+          pendingCount={pendingCount}
+        >
+          {activeSection === "dashboard" ? (
+            normalizedRole === "CUSTOMER" ? (
+              <MarketplaceView />
+            ) : (
+              <DashboardHub
+                userEmail={userEmail}
+                userRole={normalizedRole}
+                query={query}
+                setQuery={setQuery}
+                selectedLocation={selectedLocation}
+                setSelectedLocation={setSelectedLocation}
+                locationOptions={locationOptions}
+                visibleVehicles={visibleVehicles}
+                selectedVehicle={selectedVehicle}
+                onSelectVehicle={(vehicle) => {
+                  setSelectedVehicle(vehicle);
+                  setBookingNote("");
+                }}
+                onOpenBooking={() => goToSection("booking")}
+                onOpenProfile={() => goToSection("profile")}
+                onOpenRoutes={() => goToSection("live-pickups")}
+                onSignOut={onLogout}
+                onOpenSupport={() => goToSection("support")}
+                onOpenDestinations={() => goToSection("dashboard")}
+                onOpenFleet={() => goToSection("fleet")}
+                canManageFleet={canManageFleet}
+                activeBooking={activeBooking}
+              />
+            )
+          ) : null}
+
+          {activeSection === "booking" ? (
+            <BookingPage
+              userEmail={userEmail}
+              userRole={normalizedRole}
+              selectedVehicle={selectedVehicle}
+              bookingNote={bookingNote}
+              bookingMode={bookingMode}
+              activeBooking={activeBooking}
+              onSelectVehicle={(vehicle) => {
+                setSelectedVehicle(vehicle);
+                setBookingNote("");
+              }}
+              onBooked={handleBooked}
+            />
+          ) : null}
+
+          {activeSection === "destinations" ? <DestinationsPage userRole={normalizedRole} activeBooking={activeBooking} /> : null}
+
+          {activeSection === "fleet" ? <FleetManagementPage userEmail={userEmail} userRole={normalizedRole} refreshTick={bookingRefreshTick} /> : null}
+
+          {activeSection === "calendar" ? <CalendarPage userEmail={userEmail} userRole={normalizedRole} refreshTick={bookingRefreshTick} /> : null}
+
+          {activeSection === "live-pickups" ? <LivePickupsPage userEmail={userEmail} userRole={normalizedRole} refreshTick={bookingRefreshTick} /> : null}
+
+          {activeSection === "admin" ? <AdminDashboard requesterEmail={userEmail} /> : null}
+
+          {activeSection === "profile" ? <ProfilePage userEmail={userEmail} userRole={normalizedRole} /> : null}
+
+          {activeSection === "support" ? (
+            <article style={styles.sectionCard}>
               <div style={styles.sectionHeader}>
                 <div>
-                  <h2 style={{ ...styles.sectionTitle, color: "#f8fafc" }}>Recent Activity</h2>
-                  <p style={{ ...styles.sectionMeta, color: "#9ca3af" }}>Keep an eye on the latest rental changes.</p>
+                  <h2 style={styles.sectionTitle}>Support</h2>
+                  <p style={styles.sectionMeta}>Need help with a booking or destination?</p>
                 </div>
               </div>
-
-              <div style={styles.activityList}>
-                {recentActivity.map((item) => (
-                  <article key={item.title} style={styles.activityItem}>
-                    <p style={styles.activityTitle}>{item.title}</p>
-                    <p style={styles.activityDetail}>{item.detail}</p>
-                  </article>
-                ))}
-              </div>
+              <p style={styles.emptyState}>
+                Contact the rental team for booking changes, pickup updates, or calendar requests.
+              </p>
             </article>
+          ) : null}
+        </Layout>
 
-            <article style={styles.panelLight}>
-              <div style={styles.sectionHeader}>
-                <div>
-                  <h2 style={styles.sectionTitle}>Pickup Map</h2>
-                  <p style={styles.sectionMeta}>Preview the approximate collection area before you reserve.</p>
-                </div>
-              </div>
+        {bookingModalVehicle ? (
+          <BookingModal
+            car={bookingModalVehicle}
+            renterEmail={userEmail}
+            onClose={() => setBookingModalVehicle(null)}
+            onConfirm={async ({ dates }) => {
+              const payload = {
+                carId: bookingModalVehicle.carId || bookingModalVehicle.id,
+                renterEmail: userEmail,
+                startDate: dates.start,
+                endDate: dates.end
+              };
 
-              <div style={styles.mapWrap}>
-                <MapView points={[]} />
-              </div>
-            </article>
-
-            <article style={styles.panelLight}>
-              <div style={styles.sectionHeader}>
-                <div>
-                  <h2 style={styles.sectionTitle}>Booking</h2>
-                  <p style={styles.sectionMeta}>Reserve the selected vehicle from the dashboard.</p>
-                </div>
-              </div>
-
-              {bookingNote ? <p style={styles.emptyState}>{bookingNote}</p> : null}
-
-              {selectedVehicle ? (
-                <div style={styles.bookingWrap}>
-                  <BookingForm car={selectedVehicle} onBooked={handleBooked} />
-                </div>
-              ) : (
-                <p style={styles.emptyState}>Select a vehicle to open the reservation form.</p>
-              )}
-            </article>
-          </aside>
-        </section>
+              const response = await api.post("/api/rental/bookings", payload);
+              handleBooked(response.data);
+              setBookingModalVehicle(null);
+              setActiveSection("booking");
+            }}
+          />
+        ) : null}
       </div>
     </div>
   );

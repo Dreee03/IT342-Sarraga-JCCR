@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base overrides for JCCR design system */
+:root {
+  --jccr-bg: #0A0A0A;
+  --jccr-surface: #161616;
+  --jccr-border: #262626;
+  --jccr-text: #FFFFFF;
+  --jccr-muted: #A3A3A3;
+  --jccr-accent: #F97316;
+}
+
+body {
+  background-color: var(--jccr-bg);
+  color: var(--jccr-text);
+}

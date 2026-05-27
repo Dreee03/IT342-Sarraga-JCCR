@@ -1,0 +1,555 @@
+.landing-page {
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(1rem, 3vw, 2.5rem);
+  background: #070707;
+}
+
+.landing-shell {
+  width: min(100%, 78rem);
+  margin-inline: auto;
+  display: grid;
+  gap: clamp(1.25rem, 2.2vw, 2rem);
+}
+
+.landing-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  width: 100%;
+  padding: 1rem 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.14);
+  background: rgba(7, 7, 7, 0.94);
+  backdrop-filter: blur(18px);
+}
+
+.landing-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.landing-brand-mark {
+  width: 2.9rem;
+  aspect-ratio: 1;
+  border-radius: 0.7rem;
+  display: block;
+  object-fit: cover;
+  background: transparent;
+  box-shadow: 0 0.35rem 0.9rem rgba(0, 0, 0, 0.35);
+  flex-shrink: 0;
+}
+
+.landing-brand-title {
+  margin: 0;
+  color: #f8fafc;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.landing-brand-subtitle {
+  margin: 0.15rem 0 0;
+  color: rgba(248, 250, 252, 0.58);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.landing-nav-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.landing-action-btn {
+  padding: 0.62rem 1.05rem;
+  min-width: 6rem;
+}
+
+.landing-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(17rem, 1fr);
+  gap: clamp(1rem, 2.4vw, 1.5rem);
+  align-items: stretch;
+}
+
+.landing-hero-left {
+  min-width: 0;
+  border-radius: 1.4rem;
+  border: 0.0625rem solid rgba(197, 168, 128, 0.22);
+  background:
+    radial-gradient(circle at 68% 24%, rgba(212, 175, 55, 0.16), transparent 48%),
+    linear-gradient(180deg, rgba(9, 9, 9, 0.94), rgba(5, 5, 5, 0.88));
+  box-shadow: 0 2rem 5.5rem rgba(0, 0, 0, 0.62);
+  padding: clamp(1.3rem, 3.4vw, 3.1rem);
+  display: grid;
+  gap: clamp(0.75rem, 1.8vw, 1.2rem);
+  overflow: hidden;
+}
+
+.landing-eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: #c5a880;
+  font-size: clamp(0.64rem, 1.2vw, 0.76rem);
+  font-weight: 600;
+}
+
+.landing-hero-title {
+  margin: 0;
+  color: #f8fafc;
+  font-weight: 800;
+  line-height: 0.96;
+  text-wrap: balance;
+  max-width: 15ch;
+  font-size: clamp(2.2rem, 6.2vw, 4.6rem);
+}
+
+.landing-hero-copy {
+  margin: 0;
+  max-width: 44rem;
+  color: rgba(248, 250, 252, 0.7);
+  font-size: clamp(0.95rem, 1.5vw, 1.05rem);
+  line-height: 1.65;
+}
+
+.landing-trust-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.landing-trust-badge {
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  color: rgba(248, 250, 252, 0.72);
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 999px;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+}
+
+.landing-booking-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) repeat(2, minmax(10rem, 0.8fr)) auto;
+  gap: 0.75rem;
+  padding: 0.85rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(10, 10, 10, 0.72);
+}
+
+.landing-booking-field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.landing-booking-field span {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(248, 250, 252, 0.52);
+}
+
+.landing-booking-field input,
+.landing-booking-field select {
+  width: 100%;
+  min-height: 2.9rem;
+  border-radius: 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  color: #f8fafc;
+  padding: 0.75rem 0.9rem;
+  outline: none;
+}
+
+.landing-booking-field input:focus,
+.landing-booking-field select:focus {
+  border-color: rgba(212, 175, 55, 0.46);
+  box-shadow: 0 0 0 0.15rem rgba(212, 175, 55, 0.08);
+}
+
+.landing-booking-btn {
+  align-self: end;
+  min-height: 2.9rem;
+  padding: 0 1.25rem;
+  border-radius: 0.85rem;
+  border: 1px solid rgba(212, 175, 55, 0.32);
+  background: linear-gradient(135deg, #d4af37, #c9a23d);
+  color: #111111;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.landing-booking-btn:hover {
+  filter: brightness(1.04);
+}
+
+.landing-vehicle-zone {
+  position: relative;
+  margin-top: clamp(0.15rem, 0.8vw, 0.6rem);
+  min-height: clamp(15rem, 40vh, 23rem);
+  width: min(100%, 52rem);
+  border-radius: 1.2rem;
+  padding: 1rem;
+  background:
+    radial-gradient(circle at 20% 18%, rgba(212, 175, 55, 0.14), transparent 26%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(0, 0, 0, 0.32));
+  border: 0.0625rem solid rgba(255, 255, 255, 0.08);
+  display: grid;
+  align-content: end;
+  isolation: isolate;
+}
+
+.landing-vehicle-label {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  display: grid;
+  gap: 0.2rem;
+  z-index: 2;
+}
+
+.landing-vehicle-label span {
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #c5a880;
+}
+
+.landing-vehicle-label strong {
+  font-size: 1rem;
+  color: #f8fafc;
+}
+
+.landing-vehicle-glow {
+  position: absolute;
+  inset: auto 10% 10% 10%;
+  height: 7rem;
+  border-radius: 999rem;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.16), rgba(197, 168, 128, 0.04) 54%, transparent 74%);
+  filter: blur(1.2rem);
+  z-index: -1;
+}
+
+.landing-road {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.18), transparent);
+}
+
+.landing-car-stage {
+  position: relative;
+  width: 100%;
+  min-height: 12rem;
+  display: grid;
+  place-items: end center;
+}
+
+.landing-car-shadow {
+  position: absolute;
+  bottom: 1.05rem;
+  width: min(82%, 34rem);
+  height: 2rem;
+  border-radius: 999rem;
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.58), transparent 74%);
+  filter: blur(0.25rem);
+}
+
+.landing-car {
+  position: relative;
+  width: min(88%, 38rem);
+  aspect-ratio: 2.35;
+  transform: translateY(5%) rotate(-1.8deg);
+}
+
+.landing-car-body,
+.landing-car-cabin,
+.landing-car-window,
+.landing-car-headlight,
+.landing-car-wheel {
+  position: absolute;
+}
+
+.landing-car-body {
+  left: 7%;
+  right: 7%;
+  bottom: 18%;
+  height: 34%;
+  border-radius: 44% 40% 18% 18% / 66% 66% 14% 14%;
+  background: linear-gradient(180deg, #c7cdd5 0%, #6f7784 16%, #2a3138 52%, #101419 100%);
+  box-shadow: inset 0 0.08rem 0.2rem rgba(255, 255, 255, 0.28);
+}
+
+.landing-car-cabin {
+  left: 24%;
+  width: 40%;
+  top: 14%;
+  height: 28%;
+  border-radius: 1.8rem 2.2rem 0.95rem 0.95rem;
+  background: linear-gradient(180deg, #4b535d 0%, #1c232a 100%);
+  clip-path: polygon(7% 100%, 0 62%, 20% 9%, 68% 0, 100% 28%, 93% 100%);
+}
+
+.landing-car-window {
+  top: 17%;
+  height: 19%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(130, 175, 222, 0.12));
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  clip-path: polygon(8% 100%, 0 68%, 22% 10%, 76% 0, 100% 24%, 92% 100%);
+}
+
+.landing-car-window-front {
+  left: 31%;
+  width: 12%;
+}
+
+.landing-car-window-rear {
+  left: 42%;
+  width: 15%;
+}
+
+.landing-car-headlight {
+  bottom: 31%;
+  width: 4.2%;
+  height: 3.5%;
+  border-radius: 999rem;
+  background: linear-gradient(180deg, #ffe7b0, #f97316);
+  box-shadow: 0 0 1rem rgba(249, 115, 22, 0.44);
+}
+
+.landing-car-headlight-front {
+  right: 12%;
+}
+
+.landing-car-headlight-rear {
+  left: 10%;
+  width: 3.4%;
+  background: linear-gradient(180deg, #b8c0ca, #e5e7eb);
+}
+
+.landing-car-wheel {
+  bottom: 12%;
+  width: 13%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, #cbd5e1 0 12%, #2a3138 13% 34%, #0f1114 35% 100%);
+  box-shadow: 0 0 0 0.22rem rgba(255, 255, 255, 0.06);
+}
+
+.landing-car-wheel::after {
+  content: "";
+  position: absolute;
+  inset: 24%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #7c8794 0 18%, #2d3339 19% 100%);
+}
+
+.landing-car-wheel-front {
+  right: 16%;
+}
+
+.landing-car-wheel-rear {
+  left: 13%;
+}
+
+.landing-vehicle-specs {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.landing-vehicle-specs div {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.22);
+  border-radius: 0.85rem;
+  padding: 0.65rem 0.75rem;
+  display: grid;
+  gap: 0.15rem;
+}
+
+.landing-vehicle-specs span {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(248, 250, 252, 0.52);
+}
+
+.landing-vehicle-specs strong {
+  font-size: 0.88rem;
+  color: #f8fafc;
+}
+
+.landing-feature-stack {
+  display: grid;
+  gap: clamp(0.72rem, 1.6vw, 1rem);
+}
+
+.landing-feature-card {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: clamp(0.85rem, 1.65vw, 1.2rem);
+  border-radius: 0.95rem;
+  border: 0.0625rem solid rgba(212, 175, 55, 0.24);
+  background: linear-gradient(145deg, rgba(25, 25, 25, 0.54), rgba(12, 12, 12, 0.34));
+  backdrop-filter: blur(0.9rem) saturate(148%);
+  -webkit-backdrop-filter: blur(0.9rem) saturate(148%);
+  box-shadow: 0 1rem 2.1rem rgba(0, 0, 0, 0.4);
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease, background 220ms ease;
+}
+
+.landing-feature-card:hover {
+  transform: translateY(-0.2rem);
+  border-color: rgba(212, 175, 55, 0.46);
+  box-shadow: 0 1.3rem 2.4rem rgba(0, 0, 0, 0.5);
+  background: linear-gradient(145deg, rgba(33, 33, 33, 0.65), rgba(12, 12, 12, 0.4));
+}
+
+.landing-feature-card-featured {
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.landing-feature-label {
+  margin: 0 0 0.35rem;
+  color: #c5a880;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.landing-feature-pricing {
+  display: grid;
+  justify-items: end;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.landing-feature-pricing strong {
+  font-size: 1.4rem;
+  color: #f8fafc;
+}
+
+.landing-feature-pricing span {
+  font-size: 0.78rem;
+  color: rgba(248, 250, 252, 0.56);
+}
+
+.landing-icon-wrap {
+  width: 2.75rem;
+  aspect-ratio: 1;
+  border-radius: 0.75rem;
+  display: grid;
+  place-items: center;
+  color: #d4af37;
+  background: rgba(212, 175, 55, 0.06);
+  border: 0.0625rem solid rgba(212, 175, 55, 0.24);
+  flex-shrink: 0;
+}
+
+.landing-icon-svg {
+  width: 1.3rem;
+  height: 1.3rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+
+.landing-feature-copy {
+  min-width: 0;
+}
+
+.landing-feature-copy h2 {
+  margin: 0;
+  font-size: clamp(0.94rem, 1.8vw, 1.08rem);
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.landing-feature-copy p {
+  margin: 0.18rem 0 0;
+  font-size: clamp(0.78rem, 1.45vw, 0.89rem);
+  color: rgba(248, 250, 252, 0.66);
+}
+
+@media (max-width: 64rem) {
+  .landing-hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .landing-feature-stack {
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  }
+
+  .landing-booking-strip {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .landing-booking-btn {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 40rem) {
+  .landing-page {
+    padding-inline: 0.75rem;
+  }
+
+  .landing-shell {
+    gap: 1rem;
+  }
+
+  .landing-brand-mark {
+    width: 2.45rem;
+  }
+
+  .landing-nav-actions {
+    width: 100%;
+    justify-content: flex-start;
+    margin-left: 0;
+  }
+
+  .landing-action-btn {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .landing-hero-title {
+    max-width: 14ch;
+  }
+
+  .landing-booking-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .landing-vehicle-zone {
+    min-height: clamp(9.8rem, 29vh, 13rem);
+  }
+
+  .landing-vehicle-specs {
+    grid-template-columns: 1fr;
+  }
+}

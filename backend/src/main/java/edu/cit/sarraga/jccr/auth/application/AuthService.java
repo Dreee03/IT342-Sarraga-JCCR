@@ -42,13 +42,12 @@ public class AuthService {
         Role role = Role.CUSTOMER;
         if (roleStr != null && !roleStr.isBlank()) {
             String normalizedRole = roleStr.trim().toUpperCase(Locale.ROOT);
-            if ("ADMIN".equals(normalizedRole)) {
-                normalizedRole = "ADMINISTRATOR";
-            } else if ("OWNER".equals(normalizedRole)) {
-                normalizedRole = "CAR_OWNER";
-            } else if ("RENTER".equals(normalizedRole)) {
-                normalizedRole = "CUSTOMER";
-            }
+            normalizedRole = switch (normalizedRole) {
+                case "ADMIN" -> "ADMINISTRATOR";
+                case "OWNER" -> "CAR_OWNER";
+                case "RENTER" -> "CUSTOMER";
+                default -> normalizedRole;
+            };
 
             try {
                 role = Role.valueOf(normalizedRole);

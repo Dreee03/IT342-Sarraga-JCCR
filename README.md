@@ -50,6 +50,8 @@ npm install
 npm start
 ```
 
+The backend reads Supabase settings from the repo root [.env](.env). The web app runs on port 3001 and proxies API calls to the backend on port 8080.
+
 ### Web Tests
 ```powershell
 cd frontend\web

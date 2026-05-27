@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "scripts": {
+    "start": "npm --prefix web start",
+    "build": "npm --prefix web run build",
+    "test": "npm --prefix web test"
+  }
+}

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="role_options">
+        <item>CUSTOMER</item>
+        <item>CAR_OWNER</item>
+        <item>ADMINISTRATOR</item>
+    </string-array>
+</resources>

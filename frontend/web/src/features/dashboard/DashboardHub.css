@@ -1,0 +1,938 @@
+.dashboard-shell {
+  display: grid;
+  gap: 1rem;
+  color: #f8fafc;
+}
+
+.dashboard-topbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.dashboard-searchbar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  box-sizing: border-box;
+  height: 48px;
+  min-height: 48px;
+  padding: 0 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.18);
+  background: linear-gradient(180deg, rgba(10, 10, 10, 0.98), rgba(24, 24, 24, 0.95));
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(12px);
+}
+
+.dashboard-search-icon {
+  color: #d4af37;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.dashboard-searchbar input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #f8fafc;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.dashboard-searchbar input::placeholder {
+  color: #9ca3af;
+}
+
+.dashboard-search-button {
+  border: 1px solid rgba(212, 175, 55, 0.24);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #d4af37, #b58c1d);
+  color: #111111;
+  font-weight: 900;
+  height: 34px;
+  padding: 0 0.9rem;
+  font-size: 0.92rem;
+}
+
+.dashboard-online-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  box-sizing: border-box;
+  height: 40px;
+  min-height: 40px;
+  padding: 0 1rem;
+  border-radius: 1.2rem;
+  border: 1px solid rgba(212, 175, 55, 0.16);
+  background: linear-gradient(135deg, rgba(10, 10, 10, 0.98), rgba(24, 24, 24, 0.92));
+  color: #d1d5db;
+  font-size: 0.8rem;
+}
+
+.dashboard-online-pill strong {
+  color: #f8fafc;
+  font-size: 0.92rem;
+  white-space: nowrap;
+}
+
+.dashboard-online-pill small {
+  color: #9ca3af;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.dashboard-online-pill-badge {
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  background: rgba(212, 175, 55, 0.12);
+  color: #f8fafc;
+  font-weight: 800;
+  padding: 0.35rem 0.7rem;
+  white-space: nowrap;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 24rem;
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.dashboard-booking-hub,
+.dashboard-vehicle-list,
+.dashboard-map-panel {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(12, 12, 12, 0.96);
+  border-radius: 1.1rem;
+}
+
+.dashboard-user-card {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.9rem;
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.dashboard-user-avatar {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #f97316, #fb923c);
+  color: #111111;
+  font-weight: 900;
+}
+
+.dashboard-user-card strong,
+.dashboard-user-card span {
+  display: block;
+}
+
+.dashboard-user-card span {
+  color: #9ca3af;
+  font-size: 0.74rem;
+  margin-top: 0.1rem;
+}
+
+.dashboard-signout {
+  border: 1px solid rgba(239, 68, 68, 0.26);
+  border-radius: 0.9rem;
+  padding: 0.9rem 1rem;
+  background: rgba(239, 68, 68, 0.06);
+  color: #ef4444;
+  font-weight: 800;
+}
+
+.dashboard-center {
+  display: grid;
+  gap: 1rem;
+}
+
+.dashboard-hero {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.2rem 1.2rem 0.2rem;
+}
+
+.dashboard-eyebrow {
+  margin: 0 0 0.45rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #f97316;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.dashboard-hero h1 {
+  margin: 0;
+  font-size: clamp(1.9rem, 3vw, 3.1rem);
+  line-height: 0.95;
+  max-width: 12ch;
+}
+
+.dashboard-hero p {
+  margin: 0.75rem 0 0;
+  max-width: 34rem;
+  color: #a3a3a3;
+  line-height: 1.6;
+}
+
+.dashboard-filter-icon {
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.85rem;
+  background: transparent;
+  color: #f8fafc;
+}
+
+@media (max-width: 900px) {
+  .dashboard-topbar {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dashboard-chip-row {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  padding: 0 1.2rem;
+}
+
+.dashboard-chip {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  background: transparent;
+  color: #a3a3a3;
+  padding: 0.55rem 0.9rem;
+}
+
+.dashboard-chip-active {
+  border-color: rgba(249, 115, 22, 0.24);
+  background: rgba(249, 115, 22, 0.08);
+  color: #f8fafc;
+}
+
+.dashboard-vehicle-list {
+  padding: 1rem;
+}
+
+.dashboard-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.dashboard-list-header span,
+.dashboard-list-header button {
+  color: #a3a3a3;
+  background: transparent;
+  border: 0;
+}
+
+.dashboard-cards-grid {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.dashboard-car-card {
+  display: grid;
+  grid-template-columns: 7.6rem minmax(0, 1fr);
+  gap: 0.9rem;
+  padding: 0.8rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.03);
+  text-align: left;
+  color: inherit;
+}
+
+.dashboard-car-card-active {
+  border-color: rgba(249, 115, 22, 0.3);
+  box-shadow: inset 0 0 0 1px rgba(249, 115, 22, 0.14);
+}
+
+.dashboard-car-photo {
+  position: relative;
+  border-radius: 0.85rem;
+  overflow: hidden;
+  min-height: 5.8rem;
+}
+
+.dashboard-car-photo-image,
+.dashboard-selected-photo-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dashboard-car-photo-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.22), transparent 48%);
+}
+
+.dashboard-car-photo-text {
+  position: absolute;
+  inset: auto 0.7rem 0.7rem;
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+.dashboard-car-copy {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.dashboard-car-copy-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.dashboard-car-copy strong {
+  font-size: 1rem;
+}
+
+.dashboard-car-copy span,
+.dashboard-car-copy p,
+.dashboard-car-meta span {
+  color: #9ca3af;
+}
+
+.dashboard-car-copy p {
+  margin: 0;
+}
+
+.dashboard-car-meta {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.dashboard-car-meta span {
+  font-size: 0.76rem;
+}
+
+.dashboard-map-panel {
+  position: relative;
+  min-height: 31rem;
+  padding: 1rem;
+  overflow: hidden;
+}
+
+.dashboard-map-status {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 2;
+  border-radius: 0.9rem;
+  background: rgba(9, 9, 9, 0.92);
+  padding: 0.85rem 1rem;
+  max-width: 34rem;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+}
+
+.dashboard-map-dot {
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: #22c55e;
+  margin-right: 0.4rem;
+}
+
+.dashboard-map-status strong {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 1rem;
+}
+
+.dashboard-map-scene {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at center, rgba(249, 115, 22, 0.16), transparent 18%),
+    radial-gradient(circle at center, rgba(59, 130, 246, 0.08), transparent 34%),
+    linear-gradient(180deg, rgba(12, 12, 12, 1), rgba(12, 12, 12, 0.96));
+}
+
+.dashboard-map-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(99, 102, 241, 0.35) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99, 102, 241, 0.35) 1px, transparent 1px);
+  background-size: 18% 18%, 18% 18%;
+  opacity: 0.36;
+  mask-image: radial-gradient(circle at center, black 0 12%, rgba(0, 0, 0, 0.8) 42%, transparent 82%);
+}
+
+.dashboard-map-route {
+  position: absolute;
+  left: 22%;
+  top: 68%;
+  width: 58%;
+  height: 0.3rem;
+  background: #fbbf24;
+  transform: rotate(-18deg);
+  transform-origin: left center;
+  box-shadow: 0 0 18px rgba(251, 191, 36, 0.45);
+}
+
+.dashboard-map-route::before,
+.dashboard-map-route::after {
+  content: "";
+  position: absolute;
+  background: #fbbf24;
+}
+
+.dashboard-map-route::before {
+  left: 45%;
+  top: -4.2rem;
+  width: 0.3rem;
+  height: 4.2rem;
+  transform: rotate(38deg);
+}
+
+.dashboard-map-route::after {
+  right: 3%;
+  top: -5rem;
+  width: 0.3rem;
+  height: 4.8rem;
+  transform: rotate(58deg);
+}
+
+.dashboard-map-pin {
+  position: absolute;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 999px;
+  border: 3px solid #f8fafc;
+  background: #3b82f6;
+  box-shadow: 0 0 0 0.35rem rgba(59, 130, 246, 0.18);
+}
+
+.dashboard-map-pin-start {
+  left: 14%;
+  bottom: 19%;
+}
+
+.dashboard-map-pin-end {
+  right: 11%;
+  top: 25%;
+  background: #f97316;
+  box-shadow: 0 0 0 0.35rem rgba(249, 115, 22, 0.18);
+}
+
+.dashboard-map-marker-floating {
+  position: absolute;
+  right: 9%;
+  top: 17%;
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.9rem;
+  background: rgba(9, 9, 9, 0.94);
+  border: 1px solid rgba(249, 191, 36, 0.32);
+  color: #f8fafc;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.dashboard-map-marker-floating span {
+  display: block;
+  margin-top: 0.2rem;
+  text-transform: none;
+  font-size: 0.92rem;
+  letter-spacing: 0;
+}
+
+.dashboard-map-actions {
+  position: absolute;
+  right: 1rem;
+  bottom: 5rem;
+  display: grid;
+  gap: 0.45rem;
+  z-index: 2;
+}
+
+.dashboard-map-actions button {
+  width: 2.9rem;
+  height: 2.9rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(9, 9, 9, 0.92);
+  color: #f8fafc;
+}
+
+.dashboard-target-button {
+  background: #fbbf24 !important;
+  color: #111111 !important;
+}
+
+.dashboard-mode-button {
+  width: auto !important;
+  padding: 0 1rem;
+  border-radius: 0.85rem !important;
+  font-weight: 800;
+}
+
+.dashboard-map-footer {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(6rem, 1fr));
+  gap: 0.75rem;
+  z-index: 2;
+}
+
+.dashboard-map-footer div {
+  padding: 0.8rem 0.9rem;
+  border-radius: 0.9rem;
+  background: rgba(9, 9, 9, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.dashboard-map-footer span {
+  display: block;
+  color: #9ca3af;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.dashboard-map-footer strong {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 1.2rem;
+}
+
+.dashboard-booking-hub {
+  padding: 1rem;
+}
+
+.dashboard-booking-card {
+  height: 100%;
+  border-radius: 1.25rem;
+  background: linear-gradient(180deg, rgba(12, 12, 12, 0.96), rgba(18, 18, 18, 0.94));
+  border: 1px solid rgba(212, 175, 55, 0.16);
+  padding: 1.1rem;
+  display: grid;
+  gap: 1rem;
+  color: #f8fafc;
+}
+
+.dashboard-booking-card h2 {
+  margin: 0;
+  font-size: 1.75rem;
+  color: #f8fafc;
+}
+
+.dashboard-booking-meta {
+  margin: 0;
+  color: #facc15;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.8rem;
+}
+
+.dashboard-summary-row {
+  position: relative;
+  padding-left: 1rem;
+  border-left: 2px solid rgba(255, 255, 255, 0.08);
+  display: grid;
+  gap: 0.2rem;
+}
+
+.dashboard-summary-banner {
+  padding: 0.9rem 1rem;
+  border-radius: 1rem;
+  background: rgba(249, 115, 22, 0.08);
+  border: 1px solid rgba(249, 115, 22, 0.2);
+  display: grid;
+  gap: 0.25rem;
+}
+
+.dashboard-summary-banner strong {
+  font-size: 1rem;
+}
+
+.dashboard-summary-banner span {
+  color: #9ca3af;
+  font-size: 0.8rem;
+}
+
+.dashboard-summary-empty {
+  padding: 0.95rem 1rem;
+  border-radius: 1rem;
+  border: 1px dashed rgba(249, 115, 22, 0.24);
+  background: rgba(255, 255, 255, 0.02);
+  display: grid;
+  gap: 0.35rem;
+}
+
+.dashboard-summary-empty strong {
+  font-size: 1rem;
+}
+
+.dashboard-summary-empty span {
+  color: #9ca3af;
+  line-height: 1.5;
+}
+
+.dashboard-summary-row span {
+  color: #cbd5e1;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.68rem;
+}
+
+.dashboard-summary-row strong {
+  font-size: 1.05rem;
+  color: #f8fafc;
+}
+
+.dashboard-summary-row small {
+  color: #cbd5e1;
+}
+
+.dashboard-selected-vehicle {
+  display: grid;
+  grid-template-columns: 6.6rem minmax(0, 1fr);
+  gap: 0.8rem;
+  align-items: center;
+  padding: 0.8rem;
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.dashboard-selected-photo {
+  min-height: 4.5rem;
+  border-radius: 0.8rem;
+}
+
+.dashboard-selected-vehicle strong,
+.dashboard-selected-vehicle span {
+  display: block;
+}
+
+.dashboard-selected-vehicle span {
+  color: #cbd5e1;
+  margin-top: 0.15rem;
+}
+
+.dashboard-helpers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.dashboard-helpers div {
+  padding: 0.85rem;
+  border-radius: 0.9rem;
+  background: rgba(255, 255, 255, 0.06);
+  color: #f8fafc;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dashboard-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+}
+
+.dashboard-total-row span {
+  color: #cbd5e1;
+}
+
+.dashboard-total-row strong {
+  font-size: 1.6rem;
+  color: #f8fafc;
+}
+
+.dashboard-pending-panel {
+  display: grid;
+  gap: 0.85rem;
+  padding: 1rem;
+  border-radius: 1.1rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(212, 175, 55, 0.12);
+}
+
+.dashboard-pending-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.dashboard-pending-eyebrow {
+  margin: 0 0 0.2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: #facc15;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.dashboard-pending-header h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: #f8fafc;
+}
+
+.dashboard-pending-count {
+  padding: 0.45rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(212, 175, 55, 0.14);
+  border: 1px solid rgba(212, 175, 55, 0.18);
+  color: #fde68a;
+  font-size: 0.75rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.dashboard-pending-empty {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.95rem 1rem;
+  border-radius: 1rem;
+  border: 1px dashed rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.dashboard-pending-empty strong {
+  color: #f8fafc;
+}
+
+.dashboard-pending-empty span {
+  color: #cbd5e1;
+  line-height: 1.5;
+}
+
+.dashboard-pending-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.dashboard-pending-card {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.95rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  color: #f8fafc;
+  text-align: left;
+}
+
+.dashboard-pending-card-active {
+  border-color: rgba(212, 175, 55, 0.28);
+  box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.12) inset;
+}
+
+.dashboard-pending-card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.dashboard-pending-card-top span,
+.dashboard-pending-card p,
+.dashboard-pending-card small {
+  color: #cbd5e1;
+}
+
+.dashboard-pending-card-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.dashboard-booking-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.dashboard-booking-action {
+  border: 0;
+  border-radius: 0.95rem;
+  padding: 0.95rem 1rem;
+  background: linear-gradient(135deg, #d4af37, #b58c1d);
+  color: #111111;
+  font-weight: 900;
+  box-shadow: 0 12px 24px rgba(181, 140, 29, 0.2);
+}
+
+.dashboard-booking-action-secondary {
+  background: rgba(255, 255, 255, 0.04);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+}
+
+.dashboard-booking-action:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.dashboard-booking-action-note {
+  padding: 0.85rem 0.95rem;
+  border-radius: 0.95rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.dashboard-booking-action-note-success {
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.18);
+  color: #bbf7d0;
+}
+
+.dashboard-booking-action-note-error {
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.18);
+  color: #fecaca;
+}
+
+.dashboard-booking-action-note-info {
+  background: rgba(249, 115, 22, 0.08);
+  border: 1px solid rgba(249, 115, 22, 0.16);
+  color: #fed7aa;
+}
+
+.dashboard-booking-button {
+  border: 0;
+  border-radius: 0.95rem;
+  padding: 1rem 1.1rem;
+  background: #fbbf24;
+  color: #111111;
+  font-weight: 900;
+}
+
+@media (max-width: 1280px) {
+  .dashboard-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dashboard-booking-hub {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 920px) {
+  .dashboard-topbar,
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-actions-bar {
+    align-items: stretch;
+  }
+
+  .dashboard-user-card-inline {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .dashboard-map-panel {
+    min-height: 26rem;
+  }
+
+  .dashboard-map-footer {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .dashboard-topbar {
+    flex-direction: column;
+    gap: 14px;
+    align-items: stretch;
+  }
+
+  .dashboard-searchbar,
+  .dashboard-online-pill {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .dashboard-search-button {
+    height: 44px;
+    font-size: 1rem;
+    padding: 0 1rem;
+  }
+
+  .dashboard-user-card {
+    width: 100%;
+  }
+
+  .dashboard-booking-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-pending-header,
+  .dashboard-pending-card-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .dashboard-pending-card-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+  .dashboard-topbar {
+    gap: 12px;
+  }
+
+  .dashboard-searchbar {
+    height: 48px;
+    padding: 0 0.9rem;
+  }
+
+  .dashboard-searchbar input {
+    font-size: 1.05rem;
+  }
+
+  .dashboard-online-pill {
+    height: 48px;
+    padding: 0 0.9rem;
+  }
+
+  .dashboard-user-card {
+    padding: 0.6rem;
+  }
+}

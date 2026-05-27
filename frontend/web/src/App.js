@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import LandingPage from "./features/landing/LandingPage";
 import AuthTabs from "./features/auth/components/AuthTabs";
 import LoginPage from "./features/auth/pages/LoginPage";
@@ -11,20 +11,48 @@ function App() {
   const [loggedInUser, setLoggedInUser] = useState(null);
   const [loggedInRole, setLoggedInRole] = useState(null);
 
+  // Restore session and page state on app mount
+  useEffect(() => {
+    const savedEmail = localStorage.getItem("jccr_userEmail");
+    const savedRole = localStorage.getItem("jccr_userRole");
+    if (savedEmail && savedRole) {
+      setLoggedInUser(savedEmail);
+      setLoggedInRole(savedRole);
+    } else {
+      const savedPage = localStorage.getItem("jccr_page");
+      if (savedPage) {
+        setPage(savedPage);
+      }
+    }
+  }, []);
+
   const handleLoginSuccess = (email, role) => {
     setLoggedInUser(email);
     setLoggedInRole(role);
+    localStorage.setItem("jccr_userEmail", email);
+    localStorage.setItem("jccr_userRole", role);
   };
 
   const handleLogout = () => {
     setLoggedInUser(null);
     setLoggedInRole(null);
     setPage("landing");
+    localStorage.removeItem("jccr_userEmail");
+    localStorage.removeItem("jccr_userRole");
   };
 
-  const openLogin = () => setPage("login");
-  const openRegister = () => setPage("register");
-  const openLanding = () => setPage("landing");
+  const openLogin = () => {
+    setPage("login");
+    localStorage.setItem("jccr_page", "login");
+  };
+  const openRegister = () => {
+    setPage("register");
+    localStorage.setItem("jccr_page", "register");
+  };
+  const openLanding = () => {
+    setPage("landing");
+    localStorage.setItem("jccr_page", "landing");
+  };
 
   if (loggedInUser) {
     return <DashboardPage userEmail={loggedInUser} userRole={loggedInRole || "CUSTOMER"} onLogout={handleLogout} />;

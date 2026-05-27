@@ -4,10 +4,23 @@
   --bg-dark-900: #050505;
   --bg-dark-800: #0b0b0b;
   --gold-600: #d4af37;
-  --gold-700: #b58c1d;
+  --gold-700: #c5a880;
   --muted-200: #9ca3af;
   --glass-opaque: rgba(255,255,255,0.03);
+  --gap: 1rem; /* 16px baseline */
+  --workspace-max-width: 72rem; /* 1152px */
 }
+
+html, body, #root {
+  width: 100%;
+  max-width: 100%;
+  min-height: 100%;
+  overflow-x: clip;
+}
+
+/* Root font sizing: use browser default (100%) to respect user zoom/accessibility
+   Use rem units throughout components so zoom scales predictably. */
+html { font-size: 100%; }
 
 body {
   margin: 0;
@@ -15,10 +28,16 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   background:
-    radial-gradient(circle at top, rgba(212, 175, 55, 0.14), transparent 32%),
+    radial-gradient(circle at top, rgba(197, 168, 128, 0.16), transparent 34%),
     linear-gradient(180deg, var(--bg-dark-900) 0%, var(--bg-dark-800) 45%, #111111 100%);
   color: #f8fafc;
 }
+
+/* Utility responsive helpers */
+.container-centered { width: 100%; max-width: var(--workspace-max-width); margin: 0 auto; padding: 1rem; }
+.flex-row { display: flex; flex-direction: row; gap: var(--gap); }
+.flex-col { display: flex; flex-direction: column; gap: var(--gap); }
+.text-wrap { overflow-wrap: anywhere; word-break: break-word; }
 
 code {
   font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
@@ -38,7 +57,7 @@ select {
 /* Standard button tokens to prefer use of classes where possible */
 .btn{font:inherit;cursor:pointer;border-radius:999px;padding:10px 14px;border:none}
 .btn-primary{background:linear-gradient(135deg,var(--gold-600),var(--gold-700));color:#111;font-weight:800}
-.btn-ghost{background:transparent;border:1px solid rgba(212,175,55,0.12);color:var(--muted-200);font-weight:700}
+.btn-ghost{background:rgba(255,255,255,0.01);border:1px solid rgba(197,168,128,0.34);color:#d5cab8;font-weight:700}
 
 a {
   color: #d4af37;
@@ -58,7 +77,7 @@ a {
 @media (max-width: 768px) {
   body {
     background:
-      radial-gradient(circle at top, rgba(212, 175, 55, 0.12), transparent 40%),
+      radial-gradient(circle at top, rgba(197, 168, 128, 0.14), transparent 42%),
       linear-gradient(180deg, #050505 0%, #101010 100%);
   }
 }

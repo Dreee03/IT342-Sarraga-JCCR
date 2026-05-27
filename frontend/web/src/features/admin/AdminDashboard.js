@@ -3,30 +3,46 @@ import { useEffect, useState } from "react";
 const API_BASE = "";
 
 const styles = {
-  wrapper: {
-    marginTop: 14,
+  header: {
     display: "grid",
-    gap: 14
+    gap: "0.5rem"
+  },
+  title: {
+    margin: 0,
+    fontSize: "clamp(1.8rem, 3vw, 2.7rem)",
+    letterSpacing: "-0.04em",
+    color: "#f8fafc"
+  },
+  copy: {
+    margin: 0,
+    color: "#cbd5e1",
+    maxWidth: "70ch",
+    lineHeight: 1.7
+  },
+  wrapper: {
+    marginTop: "0.875rem",
+    display: "grid",
+    gap: "0.875rem"
   },
   cards: {
     display: "grid",
     gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))",
-    gap: 12
+    gap: "0.75rem"
   },
   card: {
-    padding: 14,
-    borderRadius: 12,
+    padding: "0.875rem",
+    borderRadius: "0.75rem",
     border: "1px solid rgba(212, 175, 55, 0.24)",
     background: "linear-gradient(135deg, rgba(212,175,55,0.14), rgba(255,255,255,0.95))"
   },
   label: {
     margin: 0,
-    fontSize: 13,
+    fontSize: "0.8125rem",
     color: "#4b5563"
   },
   value: {
-    margin: "6px 0 0",
-    fontSize: 28,
+    margin: "0.375rem 0 0",
+    fontSize: "1.75rem",
     fontWeight: 800,
     color: "#111111"
   },
@@ -43,20 +59,20 @@ const styles = {
   },
   th: {
     textAlign: "left",
-    padding: "10px 12px",
+    padding: "0.625rem 0.75rem",
     background: "#f8fafc",
-    fontSize: 13
+    fontSize: "0.8125rem"
   },
   td: {
-    padding: "10px 12px",
+    padding: "0.625rem 0.75rem",
     borderTop: "1px solid #e5e7eb",
-    fontSize: 14
+    fontSize: "0.875rem"
   },
   status: {
     margin: 0,
-    padding: "10px 12px",
-    borderRadius: 10,
-    fontSize: 14,
+    padding: "0.625rem 0.75rem",
+    borderRadius: "0.625rem",
+    fontSize: "0.875rem",
     border: "1px solid rgba(212, 175, 55, 0.28)",
     background: "#f8fafc",
     color: "#111111"
@@ -135,6 +151,13 @@ export default function AdminDashboard({ requesterEmail }) {
 
   return (
     <section style={styles.wrapper}>
+      <header style={styles.header}>
+        <h1 style={styles.title}>Admin Dashboard</h1>
+        <p style={styles.copy}>
+          Review the system overview, verify recent account activity, and keep an eye on the rental inventory from a single control panel.
+        </p>
+      </header>
+
       <div style={styles.cards}>
         <div style={styles.card}>
           <p style={styles.label}>Total Users</p>
